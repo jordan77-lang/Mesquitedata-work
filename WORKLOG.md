@@ -2,6 +2,13 @@
 
 Newest entries first. Each entry: what was done, what was learned, what's next.
 
+## 2026-12-08 · GitHub Pages is the only web version
+
+- Decision: share the protocol through https://jordan77-lang.github.io/Mesquitedata-work/ only.
+  The claude.ai artifact (KymTQ6rrXHiWmxX7gkYGtQ) stays at version 5, matching commit `2b5b6f8`,
+  and is no longer updated. Earlier entries below that say to update both copies are superseded.
+  Maintain `index.html` alongside the lab Markdown files.
+
 ## 2026-12-08 · Repo cleanup
 
 - Moved the Word-export build into the repo

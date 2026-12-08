@@ -80,7 +80,8 @@ For the physical pilot, read in this order:
 The same material is combined in one document:
 
 - **Web page:** https://jordan77-lang.github.io/Mesquitedata-work/ ([source](../../index.html)), with
-  Protocol, Cue sheet and Jig plans tabs. A copy is also published as a claude.ai artifact.
+  Protocol, Cue sheet and Jig plans tabs. This is the only maintained web version. An earlier
+  claude.ai artifact copy is no longer updated.
 - **Word file:** [RIGID_PLATE_PILOT_PROTOCOL.docx](RIGID_PLATE_PILOT_PROTOCOL.docx). It imports into
   Google Docs through Drive.
 
