@@ -5,6 +5,9 @@ the error enters the capture pipeline, and refine Mesquite until it matches or b
 reference. The current phase uses rigid fixtures and existing captures only (no human-participant
 studies).
 
+**Rigid-plate pilot protocol (web):** https://jordan77-lang.github.io/Mesquitedata-work/
+(source: [index.html](index.html), served by GitHub Pages from `main`)
+
 ## Start here
 
 - [AGENTS.md](AGENTS.md): project brief, hardware, known defects, data facts and conventions

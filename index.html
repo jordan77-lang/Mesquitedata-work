@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Protocol for the OptiTrack and Mesquite rigid-plate pilot session.">
+<title>Rigid-Plate Pilot Protocol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+img{max-width:100%}
+/* VOICE work: a lab procedure read before the session and used at the bench
+   IDEA a printed test traveller: dated header, run sheet, each take drawn at true time scale
+   PICTURE the two-hour session run sheet up top; the 110 s evaluation take drawn large in its section
+   COLOUR white ground, ink #14110f, ultramarine fits, vermilion holdouts, amber sync cues
+   TYPE Spectral 500 headings + Inter text
+   LAYOUT title and ask left with key figures right, run sheet full width below; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5a5764,#a4a2b4);--rule:light-dark(#e2e0e8,#2a2b3c);--soft:light-dark(#f4f4f8,#161827);--blue:light-dark(#1d2bd8,#8d97ff);--blue-t:light-dark(#dfe2fb,#1f2552);--red:light-dark(#c8331b,#ff7d62);--red-t:light-dark(#fbe1db,#4a1f18);--amber:light-dark(#9a6200,#e6b54a);--amber-t:light-dark(#fbefd2,#3d2f10);--grey-t:light-dark(#ebeaf0,#22233a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}
+h2{font-size:clamp(25px,3vw,32px);margin-bottom:14px}
+h3{font-size:21px;margin:26px 0 8px}
+p,li{max-width:72ch}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:6px}
+a{color:var(--blue)}
+code{font:14px/1.4 ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+section{border-top:1px solid var(--rule)}
+.status{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin-bottom:18px}
+.status b{color:var(--ink);font-weight:600}
+.head{display:grid;gap:28px}
+.lede{font-size:18px;margin-top:16px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;align-content:start}
+.figs div{border-top:2px solid var(--ink);padding-top:8px}
+.figs b{display:block;font:600 28px/1.1 Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.blank{display:inline-block;min-width:9em;border-bottom:1px solid var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:22px;padding-top:14px;border-top:1px solid var(--rule)}
+nav a{text-decoration:none}
+.g{display:grid;grid-template-columns:7em minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.gt{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
+.gb{position:relative;height:26px;background:var(--soft);border-radius:3px}
+.gb span{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--blue)}
+.gb span.opt{background:repeating-linear-gradient(135deg,var(--mute) 0 3px,transparent 3px 7px)}
+.gb span.chk{background:var(--ink)}
+.gx b{display:block;font-weight:600}
+.gx span{font-size:14px;color:var(--mute)}
+.gax{position:relative;height:20px;margin-left:calc(7em + 14px);width:calc((100% - 7em - 28px)/2.25);font-size:13px;color:var(--mute)}
+.gax span,.ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tl{margin:14px 0 6px}
+.lane{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;align-items:center;margin-bottom:5px}
+.ll{font-size:13px;color:var(--mute);text-align:right;line-height:1.2}
+.tr{position:relative;height:26px}
+.ax .tr{height:18px;font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
+.seg{position:absolute;top:0;bottom:0;border-radius:2px;overflow:hidden;font-size:13px;line-height:26px;padding:0 5px;white-space:nowrap;text-overflow:ellipsis}
+.hold{background:var(--grey-t);color:var(--mute)}
+.mot{background:var(--blue-t)}
+.cue{background:var(--amber-t);color:var(--amber);font-weight:600;text-align:center}
+.fit{background:var(--blue);color:#fff}
+:root[data-theme=dark] .fit{color:#0d0e18}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fit{color:#0d0e18}}
+.ref{border:2px solid var(--blue);color:var(--blue);line-height:22px}
+.out{background:var(--red);color:#fff}
+:root[data-theme=dark] .out{color:#0d0e18}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .out{color:#0d0e18}}
+.gap{background:repeating-linear-gradient(135deg,var(--red) 0 2px,transparent 2px 5px)}
+.pk{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--amber)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:8px 0 0}
+.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.two{display:grid;gap:28px}
+.panel{background:var(--soft);border-radius:6px;padding:18px 20px}
+.panel h3{margin-top:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 18px}
+th{text-align:left;font-weight:600;font-size:14px;border-bottom:1.5px solid var(--ink);padding:7px 10px 7px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nw{white-space:nowrap}
+.pri{font-weight:600;white-space:nowrap}
+.pri.r{color:var(--blue)}
+pre{overflow-x:auto;background:var(--soft);padding:12px 14px;border-radius:4px;font:13px/1.5 ui-monospace,Consolas,monospace;margin:6px 0 16px}
+.fig{position:relative;min-height:220px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Inter,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.plate{width:100%;max-width:470px;height:auto;display:block}
+.sim{margin:12px 0 6px}
+.sr{display:grid;grid-template-columns:9em minmax(0,1fr) 7.5em;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule)}
+.sr .t{position:relative;height:18px;background:linear-gradient(var(--rule),var(--rule)) 0 50%/100% 1px no-repeat}
+.sr .t i{position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%}
+.sr .t i.f{border:2px solid var(--ink);background:var(--bg)}
+.sr .t i.d{background:var(--blue)}
+.sr .v{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.sr .l{font-size:14px}
+.targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:16px 22px;margin:10px 0 18px}
+.targets div{border-left:3px solid var(--red);padding-left:12px}
+.targets b{display:block;font-size:22px;font-weight:600;white-space:nowrap}
+.targets span{font-size:14px;color:var(--mute)}
+.take{border-top:1px solid var(--rule);padding-top:6px;margin-top:22px}
+.take h3{margin-top:12px}
+.sign{display:flex;flex-wrap:wrap;gap:16px 36px;margin-top:18px}
+footer{font-size:14px;color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:1px solid var(--rule);padding-top:14px}
+.tabs a{display:inline-block;padding:10px 0 9px;font-weight:600;font-size:15px;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--blue)}
+.tabs a:hover{color:var(--ink)}
+.tabs .dl{margin-left:auto;font-weight:400;font-size:14px}
+.sheet{border:1px solid var(--rule);border-radius:6px;padding:clamp(16px,3vw,28px);margin-bottom:22px}
+.sheet h2{margin-bottom:4px}
+.sheetno{font-size:14px;color:var(--mute);margin-bottom:16px}
+.cuerow td{background:var(--amber-t)}
+.cuerow td:first-child,.cuerow td:nth-child(2){color:var(--amber);font-weight:600}
+.cs td:nth-child(2){font-weight:600;white-space:nowrap}
+.dwg{width:100%;height:auto;display:block}
+.dwgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px}
+@media(min-width:900px){.head{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.two.wide{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+@media(max-width:700px){.g{grid-template-columns:5.6em minmax(0,1fr)}.g .gb{grid-column:1/-1;order:3}.gax{margin-left:0;width:100%}.lane{grid-template-columns:minmax(0,1fr);gap:2px}.ll{text-align:left}.ax .ll{display:none}.odd{display:none}.sr{grid-template-columns:minmax(0,1fr) 7em}.sr .t{grid-column:1/-1;order:3}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute);flex:0 0 38%}.figs b{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="band" style="padding-block:0"><div class="wrap tabs" role="navigation" aria-label="Document tabs">
+<a href="#protocol" data-tab="protocol">Protocol</a><a href="#cue-sheet" data-tab="cue-sheet">Cue sheet</a><a href="#jig-plans" data-tab="jig-plans">Jig plans</a>
+<span class="dl">Download: <a href="analysis/rigid-plate/RIGID_PLATE_PILOT_PROTOCOL.docx" style="display:inline;padding:0;border:0;font-weight:600">Word</a> · <a href="analysis/rigid-plate/LAB_CUE_SHEET.pdf" style="display:inline;padding:0;border:0;font-weight:400">cue sheet</a> · <a href="analysis/rigid-plate/MESQUITE_JIG_PLANS.pdf" style="display:inline;padding:0;border:0;font-weight:400">jig plans</a></span>
+</div></div>
+
+<main id="p-protocol">
+<header class="band">
+<div class="wrap">
+<div class="status"><span><b>Status</b> proposed for the next lab session</span><span><b>Session ID</b> <code>plate_YYYYMMDD_s01</code></span><span><b>Thresholds</b> pilot targets, confirm at the session</span></div>
+<div class="head">
+<div>
+<h1>Rigid-plate pilot: Mesquite against OptiTrack</h1>
+<p class="lede">One two-hour session records three Mesquite pods and a four-marker OptiTrack rigid body mounted on the same plate. It gives us the first clean paired optical reference for Mesquite and measures real timing, packet loss, drift and calibration error. We use those measurements to update the simulation and freeze the confirmatory protocol.</p>
+</div>
+<div class="figs">
+<div><b>2 h</b><span>one booking, with a 15 min closeout</span></div>
+<div><b>13 min 25 s</b><span>timed motion in the four required takes</span></div>
+<div><b>3 pods</b><span>P1–P3 on one rigid plate</span></div>
+<div><b>120 Hz</b><span>optical reference, <code>PLATE</code> rigid body</span></div>
+</div>
+</div>
+<h3 style="margin-top:30px">Session run sheet</h3>
+<div id="gantt"></div>
+<div class="gax" id="gax"></div>
+<div class="key"><span><i style="background:var(--blue)"></i>required capture</span><span><i style="background:repeating-linear-gradient(135deg,var(--mute) 0 3px,transparent 3px 7px)"></i>retakes or optional hinge work</span><span><i style="background:var(--ink)"></i>file checks</span></div>
+<nav><a href="#overview">Why this test</a><a href="#basis">Simulation basis</a><a href="#people">People and equipment</a><a href="#plate">Plate and jig</a><a href="#optitrack">OptiTrack setup</a><a href="#sync">Sync cues</a><a href="#plan">Priorities</a><a href="#takes">Take scripts</a><a href="#scoring">Scoring</a><a href="#files">Files</a><a href="#closeout">Closeout</a><a href="#after">After the pilot</a></nav>
+<p class="small" style="margin-top:12px"><b>Print for the bench:</b> the <a href="#cue-sheet">cue sheet</a> and <a href="#jig-plans">jig plans</a> have their own tabs, with PDFs to print: <a href="analysis/rigid-plate/LAB_CUE_SHEET.pdf">cue sheet (1 page)</a> · <a href="analysis/rigid-plate/MESQUITE_JIG_PLANS.pdf">jig plans (3 sheets)</a></p>
+</div>
+</header>
+
+<section class="band" id="overview"><div class="wrap">
+<h2>Why this test matters: we still have no optical ground truth</h2>
+<div class="two wide">
+<div>
+<p>The project's goal is to benchmark Mesquite against OptiTrack and then improve it until it matches or beats the optical system. The November captures cannot answer that question.</p>
+<ul>
+<li><b>The November 20 OptiTrack bones are frozen.</b> All 714 bone columns are constant in every frame of all four takes. The November 13 CSVs contain unlabeled markers only, one marker per pod, so they give no 3D orientation.</li>
+<li><b>A rigid plate isolates the system.</b> Pods and markers share one rigid body, so there is no body model, soft tissue or skeleton mismatch. Any disagreement comes from sensor fusion, timing, calibration or export. No one wears the suit, so no IRB protocol is needed.</li>
+<li><b>The motion is designed around Mesquite's known defects.</b> The magnetometer is off, so heading is unobservable. Pods stamp time at transmit and silently hold the last value when packets are lost. Horizontal and multi-axis motion separates heading from the mount, the tilt cues fit the clock, and sequence numbers expose losses and held samples.</li>
+<li><b>It tests the simulation.</b> Sol sweeps chose the candidate calibration motions and windows using assumed timing, loss and drift ranges. The pilot measures those ranges on the hardware so we can rerun the sweep before freezing the protocol for the main evaluation.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>What this pilot does not claim</h3>
+<p class="small">It is a feasibility session with a few takes per condition. It does not provide the confirmatory accuracy figure. Plate-tilt sync gives a relative clock map. Absolute latency needs an independent timing reference. The thresholds here are setup checks, not agreement margins.</p>
+<p class="small">Do not quote the retracted 42–54° and 15–16° figures. They were measured against a Rokoko inertial suit, not optical.</p>
+</div>
+</div>
+
+<h3>What we get from it</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Measurement</th><th>From</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td>Clock offset and rate between Mesquite and Motive. Held-out sync residual in ms.</td><td>Cues A and C fit the map, cue B checks it, in <code>E01</code>–<code>E03</code></td><td>Timing tolerance and the simulated timing profile</td></tr>
+<tr><td>Heading and mount calibration accuracy: geodesic RMSE, 95th-percentile error, sample count, coverage</td><td>Horizontal fits in <code>C01</code>/<code>C02</code> and multi-axis fits in each evaluation take, at 6, 12 and 24 s. Scored on 83–87 s.</td><td>Choosing the calibration motion and window</td></tr>
+<tr><td>Clock-only fit from vertical reversals</td><td>18–42 s of each evaluation take, scored on 43–47 s</td><td>Testing the timing fit without the heading–mount ambiguity</td></tr>
+<tr><td>Initial heading across power-ups</td><td><code>B01</code>–<code>B03</code></td><td>How much heading changes per boot</td></tr>
+<tr><td>Stationary drift in °/min, and Allan deviation when raw gyro is logged</td><td><code>S01</code>, 600 s untouched</td><td>The simulated drift profile</td></tr>
+<tr><td>Packet loss, held samples, sample age</td><td>Sequence numbers and timestamps in every take</td><td>The loss profile (defects P2 and P3)</td></tr>
+<tr><td>Optical tracking quality</td><td>Every take</td><td>Showing the reference is valid (≥95% usable frames)</td></tr>
+<tr><td>Pod-top position stability in mm</td><td>Optional suction-cup spheres</td><td>Checking that the mounts stay fixed</td></tr>
+<tr><td>Error added at each stage: pod, browser, BVH</td><td>Where the logs support it</td><td>The stock baseline for the one-fix-at-a-time phase</td></tr>
+<tr><td>Joint composition</td><td>Optional hinge takes <code>H01</code>–<code>H04</code></td><td>The articulated-rig and BVH checks</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="basis"><div class="wrap">
+<h2>Simulations favour 12 s as the lead window, keeping 6 s and 24 s</h2>
+<div class="two">
+<div>
+<p>All numbers in this section are synthetic results from the Sol sweeps, not measurements.</p>
+<ul>
+<li><b>Vertical reversals fix the clock only.</b> On ideal data they recovered timing to within 0.04 ms, but heading and the mount's vertical part stayed ambiguous, giving 6–77° error on a multi-axis holdout. Horizontal reversals and multi-axis motion recovered everything.</li>
+<li><b>12 s had the lowest median excess</b> above the oracle under the stress profile (Sol job 3417879, 4,536 trials). The oracle uses each sample's true time, mount and heading but keeps simulated fusion and optical error.</li>
+<li><b>6 s had the lower tail.</b> Excess p95 was 0.632° at 6 s against 0.868° at 12 s with flagged rows. The 12 s oracle itself reached 2.372° at p95, so a 2° limit already cuts into simulated measurement error.</li>
+<li><b>Horizontal reversals at 12 s were close to multi-axis</b>, with median excess of 0.212° flagged and 0.142° decode-stamped. Dropping held rows improved paired holdout error by 0.30–0.90°.</li>
+</ul>
+</div>
+<div>
+<p class="small mute" style="margin-bottom:4px">Median excess RMSE above the oracle, multi-axis calibration, stress profile (°)</p>
+<div class="sim" id="sim"></div>
+<div class="key"><span><i style="background:var(--blue);border-radius:50%;width:10px"></i>decode-time stamps</span><span><i style="border:2px solid var(--ink);border-radius:50%;width:10px"></i>held rows dropped (flagged)</span></div>
+<p class="small mute" style="margin-top:10px">The stress profile changes several factors at once, so the sweep shows where limits bind, not why. The pilot tests these trade-offs on the hardware.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="people"><div class="wrap">
+<h2>Three roles and one checked kit</h2>
+<div class="two">
+<div>
+<h3 style="margin-top:0">Roles</h3>
+<ul>
+<li><b>Motive operator</b> <span class="blank"></span><br>Watches the <code>PLATE</code> rigid body, camera status and the take files.</li>
+<li><b>Mesquite logger and cue caller</b> <span class="blank"></span><br>Watches incoming pod IDs, runs the cue timer and logs event times.</li>
+<li><b>Plate operator</b> <span class="blank"></span><br>Moves the plate. Can be the cue caller if they reliably follow the timer and log deviations.</li>
+</ul>
+<p class="small">Record the date, time zone, operators and sync mode (plate-tilt cues) in <code>session_notes.md</code>. OptiTrack CSV start times are in local MST (UTC−7).</p>
+</div>
+<div>
+<h3 style="margin-top:0">Bring</h3>
+<ul class="small">
+<li>Built jig or plate, already through the approval checks below</li>
+<li>Three Mesquite pods labeled P1–P3, charged, with their device IDs written down</li>
+<li>Dongle, logging computer, Mesquite web build. Record pod, dongle and web build IDs.</li>
+<li>Four matching retroreflective spheres on short posts, plus a spare sphere and post</li>
+<li>Optional: three 0.75 in (19.05 mm) suction-cup spheres for the pod tops</li>
+<li>Calibration wand and ground-plane square, if a fresh camera calibration may be needed</li>
+<li>Angle gauge, a temporary 10° pitch mark, cue timer, camera for setup photos</li>
+<li>Storage for <code>S01</code>: about 74,400 optical frames plus lead-in and lead-out</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="plate"><div class="wrap">
+<h2>Build a plate that stays rigid and returns to the same home</h2>
+<p>The plate carries three pods and one independent OptiTrack marker cluster. It must behave as one rigid object through slow and brisk reversals, turns about each axis, cold boots and a 10-minute static hold. Reuse an existing plate if it passes the checks below. The dimensions and tolerances are proposed pilot targets. Full drawings are in the <a href="#jig-plans">Jig plans</a> tab and the <a href="analysis/rigid-plate/MESQUITE_JIG_PLANS.pdf">three-sheet PDF</a>.</p>
+<div class="two wide">
+<div>
+<svg class="plate" id="plate-svg" viewBox="0 0 380 345" role="img" aria-label="Top view of the 260 mm sensor plate with markers M1 to M4, pods P1 to P3 and hinge positions">
+<rect x="60" y="20" width="260" height="260" fill="var(--soft)" stroke="var(--ink)" stroke-width="1.5"/>
+<g stroke="var(--mute)" stroke-dasharray="4 3" fill="none"><rect x="102" y="187" width="56" height="40"/><rect x="167" y="108" width="56" height="40"/><rect x="232" y="184" width="56" height="40"/></g>
+<g fill="none" stroke="var(--blue)" stroke-width="1.5"><circle cx="130" cy="207" r="8"/><circle cx="195" cy="128" r="8"/><circle cx="260" cy="204" r="8"/></g>
+<g font-size="14" font-weight="600" fill="var(--blue)" text-anchor="middle"><text x="130" y="182">P1</text><text x="195" y="103">P2</text><text x="260" y="179">P3</text></g>
+<g stroke="var(--ink)"><line x1="183" y1="150" x2="197" y2="150"/><line x1="190" y1="143" x2="190" y2="157"/></g>
+<circle cx="190" cy="150" r="5" fill="none" stroke="var(--ink)"/>
+<g fill="var(--ink)"><circle cx="80" cy="260" r="6"/><circle cx="294" cy="254" r="6"/><circle cx="278" cy="50" r="6"/><circle cx="116" cy="62" r="6"/></g>
+<g font-size="14" font-weight="600" fill="var(--ink)"><text x="90" y="252">M1</text><text x="262" y="246">M2</text><text x="248" y="44">M3</text><text x="126" y="80">M4 (raised 15 mm)</text></g>
+<g stroke="var(--red)" stroke-width="4"><line x1="113" y1="284" x2="137" y2="284"/><line x1="243" y1="284" x2="267" y2="284"/><line x1="56" y1="203" x2="56" y2="227"/><line x1="56" y1="73" x2="56" y2="97"/></g>
+<g stroke="var(--ink)" stroke-width="1.5" fill="none"><path d="M60 300h44m-6-4 6 4-6 4"/><path d="M40 280v-44m-4 6 4-6 4 6"/></g>
+<g font-size="13" fill="var(--ink)"><text x="108" y="304">+X</text><text x="30" y="228">+Y</text><text x="60" y="326">(0, 0) near-left corner · +Z up out of the page</text></g>
+<g font-size="13" fill="var(--red)"><text x="146" y="299">roll hinges, near edge</text><text transform="translate(24 150) rotate(-90)" text-anchor="middle">pitch hinges, left edge</text></g>
+<text transform="translate(338 150) rotate(90)" text-anchor="middle" font-size="13" fill="var(--amber)">right edge lifts for sync tilts</text>
+</svg>
+<p class="small mute">Top view at level home, to scale. Dashed boxes are schematic pod footprints. Open circles are the optional pod-top spheres. The cross marks the yaw bearing below the centre.</p>
+</div>
+<div>
+<div class="scroll"><table>
+<thead><tr><th>Item</th><th class="n">X (mm)</th><th class="n">Y (mm)</th><th>Placement</th></tr></thead>
+<tbody>
+<tr><td>M1</td><td class="n">20</td><td class="n">20</td><td>Standard post</td></tr>
+<tr><td>M2</td><td class="n">234</td><td class="n">26</td><td>Standard post</td></tr>
+<tr><td>M3</td><td class="n">218</td><td class="n">230</td><td>Standard post</td></tr>
+<tr><td>M4</td><td class="n">56</td><td class="n">218</td><td>Riser, about 15 mm higher</td></tr>
+<tr><td>P1</td><td class="n">70</td><td class="n">73</td><td>Pod centre</td></tr>
+<tr><td>P2</td><td class="n">135</td><td class="n">152</td><td>Pod centre</td></tr>
+<tr><td>P3</td><td class="n">200</td><td class="n">76</td><td>Pod centre</td></tr>
+<tr><td>Yaw</td><td class="n">130</td><td class="n">130</td><td>Bearing centre</td></tr>
+</tbody></table></div>
+<table>
+<thead><tr><th>Part (birch plywood, matte)</th><th class="n">Size (mm)</th><th class="n">Qty</th></tr></thead>
+<tbody>
+<tr><td>B stationary base</td><td class="n">400 × 400 × 18</td><td class="n">1</td></tr>
+<tr><td>Y rotating deck</td><td class="n">260 × 260 × 18</td><td class="n">1</td></tr>
+<tr><td>R roll layer</td><td class="n">260 × 260 × 18</td><td class="n">1</td></tr>
+<tr><td>T sensor plate</td><td class="n">260 × 260 × 18</td><td class="n">1</td></tr>
+</tbody></table>
+<p class="small">Hardware: one turntable bearing with yaw stops and a zero latch or pin, four recess-mount book hinges (two per joint) that close face-to-face, side latches and adjustable 30° or 45° travel stops, three pod cradles with hard stops and retainers, four marker posts, edge handholds, flush-head fasteners.</p>
+</div>
+</div>
+
+<div class="two">
+<div>
+<h3>Assemble and dry-run the jig</h3>
+<ol>
+<li><b>Centre the yaw bearing</b> at (200, 200) on B and (130, 130) on Y, measured from each board's near-left corner. Transfer its real hole pattern. Fit a pointer, set yaw stops at ±30° and lock 0° with a latch outside the bearing race.</li>
+<li><b>Fit roll along the near edge</b> (X axis), joining Y to R with hinges 65 and 195 mm from the left end. Test the folded hinge on scrap first. Recess the leaves and screw heads and keep the barrels outboard and aligned.</li>
+<li><b>Fit pitch along the left edge</b> (Y axis), joining R to T with hinges 65 and 195 mm from the near end. Keep the two screw patterns clear of each other on R. Latch each joint shut at home and set the travel limiter.</li>
+<li><b>Attach the payload.</b> Mark the axes: +X right along the near edge, +Y away along the left edge, +Z up at level home. Fix M1–M4 to T, recess fasteners underneath, seat the pods against their stops and draw witness lines. Leave slack for leads.</li>
+<li><b>Level and check.</b> Level B with both tilts closed and check for rocking. Corners sweep about 184 mm from the yaw centre, so allow room for barrels, handles and hands. Keep fingers clear of closing edges.</li>
+</ol>
+<p class="small">Lock unused axes at home for single-axis motion. Choose a one-sided 30° or 45° stop during rehearsal. Both use a 0° → stop → 0° out-and-back. Record the chosen stop, actual angle and speed.</p>
+</div>
+<div>
+<h3>Approve the plate before scoring any take</h3>
+<ol>
+<li><b>Hardware.</b> At home, check every fastener and witness line. Test each pod and post by hand for play. Exercise the range about X, Y and Z at both tempos, return home and recheck the witness lines.</li>
+<li><b>Home pose.</b> Return to home three times. It should sit level in roll and pitch, with yaw set by the stop, repeatable within <b>0.5°</b>. Record the method and result.</li>
+<li><b>Marker geometry in Motive.</b> Through the loaded rehearsal, at least three non-collinear markers must reconstruct and <code>PLATE</code> must keep its identity. For each co-visible marker pair, the p95 of absolute distance change from its still-home median should be <b>≤1 mm</b>.</li>
+<li><b>Radio and export.</b> Run <code>T00</code> with all three pods. A post, bracket or pod that moves after scoring starts is logged. New marker geometry needs a new asset. A remount or reboot needs a new calibration before comparisons resume.</li>
+</ol>
+<p class="small">Photograph the top with a scale, the underside and retainers, and the plate closed at home. Save the photos in <code>setup/</code> with the plate ID, real dimensions, marker heights, pod IDs and any departures from this layout.</p>
+</div>
+</div>
+
+<div class="panel" style="margin-top:20px">
+<h3>Optional pod-top spheres (0.75 in suction cups)</h3>
+<p class="small">These give an extra 3D position track for each pod top. M1–M4 remain the orientation reference.</p>
+<ol class="small">
+<li>With the pods seated and the plate at home, press one sphere onto a flat, clean, dry spot on each pod top. Check switches, ports and sightlines. Photograph from above and the side. Map each to <code>P1_TOP</code>, <code>P2_TOP</code>, <code>P3_TOP</code>.</li>
+<li>In <code>T00</code>, check visibility, identity and adhesion during the X and Y turns. Rehearse the brisk reversals. Remove any sphere that blocks a plate marker or won't stay seated, and record which tracks remain.</li>
+<li>Keep accepted spheres fixed through the series. Log any detach, reseat or shift with take and time. A moved cup interrupts that track. If the pod or mount also moved, recalibrate.</li>
+</ol>
+</div>
+</div></section>
+
+<section class="band" id="optitrack"><div class="wrap">
+<h2>Qualify Motive at 120 Hz before any scored take</h2>
+<p>The controls follow Motive 3.3. Record the installed version, camera models and count, and the wand and square models. The target is a calibrated 120 Hz reference with the original <code>.tak</code> and a pose and marker CSV for every take.</p>
+<div class="two">
+<div>
+<h3>1. Session and cameras</h3>
+<ol class="small">
+<li>Create <code>plate_YYYYMMDD_s01</code> with <code>setup/</code> and <code>takes/</code>. Set it as the active recording folder in the Data pane. Use the checklist take IDs in both systems. Add <code>_R01</code>, <code>_R02</code> for repeats and log why.</li>
+<li>In Live mode, check that all tracking cameras are online, aimed and focused on the work area and reconstruct the plate at working height. Set <b>Camera Frame Rate = 120 Hz</b> in the Devices pane and record the actual rate.</li>
+<li>Remove stray markers and reflectors. Walk the plate through its positions with hands in place and check for blocked views and glare.</li>
+</ol>
+<h3>2. Calibration</h3>
+<ol class="small">
+<li><b>Reuse</b> a documented calibration only if cameras, settings and volume still match and <code>T00</code> passes. Otherwise make a fresh one and keep the facility's previous export.</li>
+<li><b>Wand</b> with the plate out of view: New Calibration, confirm wand model and length, mask only persistent reflections, sweep the whole plate volume at several heights and angles. About 2,500–6,000 samples per camera is a starting range. Coverage and the reported quality decide.</li>
+<li><b>Calculate</b> and review per-camera results. Aim for Excellent or Exceptional. Re-wand weak regions. Save a screenshot of the report.</li>
+<li><b>Ground plane.</b> Level the square at the origin (short leg world +X, long leg +Z, +Y up) and Set Ground Plane. Note which way plate +X and +Y point at home and check plate +Z maps upward.</li>
+<li><b>Save</b> as <code>CAL01</code>: File → Export Camera Calibration to <code>setup/optitrack_CAL01.cal</code>. Keep the setup fixed across the series. Any change gets a new ID and a repeat of <code>T00</code>.</li>
+</ol>
+</div>
+<div>
+<h3>3. The <code>PLATE</code> asset</h3>
+<ol class="small">
+<li>Seat the loaded plate at home. Select only the four plate markers M1–M4 and create a Rigid Body named <code>PLATE</code> in the Builder pane.</li>
+<li>Record the asset name, pivot and local axes at home. Do not change them. Rotate through the planned motions and check the body stays labeled and its orientation changes on each axis.</li>
+<li>File → Export Assets to <code>setup/</code> where available. If marker geometry changes, recreate the asset.</li>
+<li>If pod-top spheres are fitted, confirm they appear as separate points. Identify each by briefly shielding it, then label <code>P1_TOP</code>–<code>P3_TOP</code> on a copy in Edit mode. Keep the original take.</li>
+</ol>
+<h3>4. Export every take</h3>
+<ol class="small">
+<li>Keep the original <code>.tak</code>. If 3D data or the solve is missing, process a copy and document it.</li>
+<li>File → Export Tracking Data → CSV: first to last frame, capture rate (120 Hz), scale 1, meters, world coordinates, native axes, Quaternion rotation. Enable Header Information, Rigid Body Bones, Markers, and Misc. MoCap Data if available. Enable Unlabeled Markers if sphere tracks lack names.</li>
+<li>Keep solved constraint columns distinguishable from observed markers. An occluded marker can be blank while its constraint has a position.</li>
+<li>Save <code>optitrack.csv</code> in the take folder. Reopen it and check frame and time columns, units, rates, the <code>PLATE</code> XYZ and quaternion fields, observed markers and moving segments. Never gap-fill the original. Label any filled copy.</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="sync"><div class="wrap">
+<h2>Sync with three identical plate tilts: A, B and C</h2>
+<div class="two">
+<div>
+<ol>
+<li><b>Same pitch every cue.</b> From level home with yaw and roll at zero, lift the <b>right edge</b> about plate Y to the temporary <b>10° mark</b>.</li>
+<li><b>One tilt per second.</b> Raise in about 0.3 s, turn smoothly at the peak, lower to level in about 0.3 s, hold still for 0.4 s. Cue A is one tilt, B is two, C is three. Stay level after the last tilt until the next scheduled motion.</li>
+<li><b>Align on the first peak.</b> In each saved stream, find the peak angular departure from the preceding level pose during the first tilt of each cue. Log one row per stream in <code>events.csv</code> with the same cue ID: the target time as <code>planned_s</code>, the Motive time or frame and the Mesquite pod or logger timestamp as <code>observed_time</code>, and the clock or stream name with pod ID.</li>
+<li><b>Fit and check.</b> In evaluation takes, fit the clock map to the first peaks of <b>A and C</b>, then check the residual at the first peak of <b>B</b>. The pilot target is <b>≤10 ms</b>. Flag missing or ambiguous peaks.</li>
+</ol>
+<p class="small mute">At 300°/s, a 10 ms mismatch looks like about 3° of orientation error. The confirmatory tolerance should be set from the smallest difference the study must resolve.</p>
+</div>
+<div>
+<p class="small mute" style="margin-bottom:4px">Cue C: three tilts one second apart, pitch angle against time</p>
+<div class="fig" id="tilt"></div>
+<div class="scroll"><table>
+<thead><tr><th>Take</th><th>A</th><th>B</th><th>C</th></tr></thead>
+<tbody>
+<tr><td><code>T00</code></td><td class="nw">2.0 s</td><td>none</td><td>none</td></tr>
+<tr><td><code>E01</code>–<code>E03</code></td><td class="nw">2.0 s</td><td class="nw">50.0, 51.0 s</td><td class="nw">103.0, 104.0, 105.0 s</td></tr>
+</tbody></table></div>
+<p class="small mute">Tilt start times. Peaks fall about 0.3 s later.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+<h2>Protect one boot, one calibration, one evaluation and the static hold</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Priority</th><th>Takes</th><th>Length per take</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td class="pri r">Required preflight</td><td>Setup and <code>T00</code></td><td class="nw">20 s</td><td>Continue only after the saved export shows a moving plate, all three pod logs read, and cue A appears in both systems.</td></tr>
+<tr><td class="pri r">Required core</td><td>One passing final boot, <code>C01</code>, <code>E01</code></td><td class="nw">boot, 55 s, 110 s</td><td>One paired horizontal and multi-axis comparison on the shared holdout. A feasibility result from one take.</td></tr>
+<tr><td class="pri r">Required drift</td><td><code>S01</code></td><td class="nw">620 s</td><td>Stationary drift from a full 600 s untouched hold.</td></tr>
+<tr><td class="pri">High</td><td><code>B02</code>, <code>B03</code>, <code>C02</code>, <code>E02</code></td><td class="nw">boot, 55 s, 110 s</td><td>Three boots give a first boot-variation estimate. All boots come <b>before</b> calibration.</td></tr>
+<tr><td class="pri">Nice to have</td><td><code>E03</code>; pod-top sphere tracks</td><td class="nw">110 s</td><td>A third evaluation for repeatability. If <code>E01</code> or <code>E02</code> failed, retake it first.</td></tr>
+<tr><td class="pri">Optional</td><td><code>H01</code>–<code>H04</code> if the hinge is ready</td><td class="nw">44 s each</td><td>Two trials per hinge condition for joint composition.</td></tr>
+</tbody></table></div>
+<div class="two">
+<div>
+<h3>If time is short</h3>
+<p>Stop starting new takes 15 minutes before the booking ends. Protect one valid boot → <code>C01</code> → <code>E01</code>, and a 15-minute block for <code>S01</code> and its check. Decide how many boots to record before starting <code>C01</code>. Fix and repeat any failed required take before optional work. Log every skipped or shortened take and the comparison left pending.</p>
+</div>
+<div>
+<h3>Booking assumptions</h3>
+<p>The two-hour run sheet assumes the plate is built and the camera calibration is ready. If the lab needs a new calibration, book a setup block before the session.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="takes"><div class="wrap">
+<h2>Take scripts, in recording order</h2>
+<p>The cue caller reads from the one-page cue sheet (<a href="#cue-sheet">Cue sheet tab</a>, <a href="analysis/rigid-plate/LAB_CUE_SHEET.pdf">PDF</a>), which has the <code>T00</code> and <code>E01</code>–<code>E03</code> scripts with blanks for take ID and caller. Print one per take. The scripts below match it and add the boot, calibration, static and hinge takes.</p>
+<div class="panel">
+<b>For every take</b>
+<ol class="small" style="margin-top:6px;margin-bottom:0">
+<li>Enter the take ID in both systems, start both recordings and confirm both are writing. Then call timer zero.</li>
+<li>Log actual cue and block boundaries and any deviation.</li>
+<li>Stop both recordings, check both files exist and hold data, and enter paths and outcome in the manifest.</li>
+<li>Keep the mounts and build fixed from <code>C01</code> through <code>S01</code>. If a pod reboots or a mount shifts, log it and calibrate again on the new boot or geometry before continuing.</li>
+</ol>
+</div>
+
+<div class="take">
+<h3><code>T00</code> test capture, 20 s</h3>
+<div class="tl" id="tl-t00"></div>
+<p>Hold level 0–2 s. Cue A: start the tilt at 2.0 s, peak near 2.3 s, level by 2.6 s, hold to 5 s. Turn about X and return at 5–11 s, then about Y and return at 11–17 s. Hold home to 20 s. Export and reopen it. <b>Pass</b> only if the <code>PLATE</code> orientation changes on playback and in the quaternion columns (a sign flip alone is the same orientation), measured markers move, all three pod streams are readable and cue A shows in both systems. Fix and repeat otherwise.</p>
+</div>
+
+<div class="take">
+<h3><code>B01</code>, <code>B02</code>, <code>B03</code> cold boots</h3>
+<p>Seat the plate at home with all pods off. Start recording and wait 5 s. Power on P1, P2, P3 in that order and log each power-on time and first valid packet. Hold still for 20 s after the last pod reports. If a pod has no valid sample 60 s after power-on, stop and save the attempt with the failed pod noted. Finish all boot repetitions now. Calibration and evaluation use the final passing boot.</p>
+</div>
+
+<div class="take">
+<h3><code>C01</code>, <code>C02</code> calibration, 55 s each</h3>
+<div class="tl" id="tl-c"></div>
+<p>Hold home 0–3 s, cue A at 3–6 s. At <b>6–30 s</b>, reverse about the marked horizontal X axis: alternate a 2 s slow and a 1 s brisk out-and-back, each starting and ending at home. On the one-sided jig use the chosen 30° or 45° stop for all eight pairs. Hand-guided, alternate sides at about ±30°. Keep the setup the same in both takes and record range and speed. Cue B at 30–34 s. Mixed X/Y/Z turns at <b>34–48 s</b> for the fixed reference transform. Cue C at 48–52 s, hold home to 55 s.</p>
+</div>
+
+<div class="take">
+<h3><code>E01</code>, <code>E02</code>, <code>E03</code> evaluation, 110 s each</h3>
+<div class="tl" id="tl-e"></div>
+<div class="key"><span><i style="background:var(--blue-t)"></i>motion</span><span><i style="background:var(--amber-t)"></i>sync cue, peaks marked</span><span><i style="background:var(--blue)"></i>fit window</span><span><i style="background:var(--red)"></i>holdout</span><span><i style="background:repeating-linear-gradient(135deg,var(--red) 0 2px,transparent 2px 5px)"></i>1 s gap</span></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Time</th><th>Call and action</th></tr></thead>
+<tbody>
+<tr><td class="nw">0–2 s</td><td>Hold home.</td></tr>
+<tr><td class="nw">2–5 s</td><td><b>Cue A, one tilt.</b> Start 2.0 s, peak near 2.3 s, level by 2.6 s, hold level to 5 s.</td></tr>
+<tr><td class="nw">5–8 s</td><td>Settle.</td></tr>
+<tr><td class="nw">8–14 s</td><td>Steady-turn control: one smooth, one-way turn about Z.</td></tr>
+<tr><td class="nw">14–18 s</td><td>Return home and settle.</td></tr>
+<tr><td class="nw">18–42 s</td><td><b>Timing block.</b> Z reversals between marked endpoints, about ±30°, alternating 2 s slow and 1 s brisk out-and-backs. Fit windows 18–30 s (lead), 18–24 s and 18–42 s. Fit the clock offset only, with heading and mount frozen from <code>C01</code>/<code>C02</code>.</td></tr>
+<tr><td class="nw">42–47 s</td><td>Keep reversing. 42–43 s is a gap, <b>43–47 s is the timing holdout</b>.</td></tr>
+<tr><td class="nw">47–50 s</td><td>Settle.</td></tr>
+<tr><td class="nw">50–54 s</td><td><b>Cue B, two tilts.</b> Start 50.0 and 51.0 s, peaks near 50.3 and 51.3 s. Level from 51.6 s.</td></tr>
+<tr><td class="nw">54–58 s</td><td>Settle.</td></tr>
+<tr><td class="nw">58–82 s</td><td><b>Multi-axis turns.</b> Six-second blocks starting at 58, 64, 70 and 76 s, two seconds each for X, Y, Z. Blocks 1 and 3: turn and return over the full 2 s. Blocks 2 and 4: turn and return briskly in 1 s, then hold 1 s. Fit windows 58–70 s (lead), 58–64 s and 58–82 s.</td></tr>
+<tr><td class="nw">82–87 s</td><td>Keep going. 82–83 s is a gap, <b>83–87 s is the multi-axis holdout</b> for every spatial fit.</td></tr>
+<tr><td class="nw">87–91 s</td><td>Settle.</td></tr>
+<tr><td class="nw">91–103 s</td><td>Speed checks: brisk out-and-back turns on X at 91–95 s, Y at 95–99 s and Z from 99 s. Finish Z by 102.5 s and hold level.</td></tr>
+<tr><td class="nw">103–106 s</td><td><b>Cue C, three tilts.</b> Start 103.0, 104.0 and 105.0 s, peaks near 103.3, 104.3 and 105.3 s. Level from 105.6 s.</td></tr>
+<tr><td class="nw">106–110 s</td><td>Hold still. Stop and save both recordings.</td></tr>
+</tbody></table></div>
+<p class="small">Times are cue targets. In <code>events.csv</code>, mark the actual fit-window and holdout boundaries and any missed cues. Measure turn speeds from the optical trace. Before repeating, check <code>E01</code> for both holdouts and all three cues on both streams.</p>
+</div>
+
+<div class="take">
+<h3><code>S01</code> static drift, 620 s</h3>
+<div class="tl" id="tl-s"></div>
+<p>Hold home 0–5 s. Cue A and settle at 5–10 s. <b>Do not touch the plate from 10 to 610 s.</b> Cue C at 610–615 s, hold to 620 s. If the hold is interrupted, keep the take and record its actual length.</p>
+</div>
+
+<div class="take">
+<h3><code>H01</code>–<code>H04</code> hinge, 44 s each, optional</h3>
+<div class="tl" id="tl-h"></div>
+<p>Give each segment its own labeled rigid body and pod. <code>H01</code>/<code>H02</code>: base fixed, move the hinge. <code>H03</code>/<code>H04</code>: hinge locked, move the whole assembly, so the joint angle should stay constant. During cues, tilt only the part that condition allows to move.</p>
+</div>
+</div></section>
+
+<section class="band" id="scoring"><div class="wrap">
+<h2>Freeze every fit, then score all of them on the same fresh samples</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Candidate</th><th>Fits</th><th>Lead window</th><th>Comparisons</th><th>Fitted in</th><th>Scored on</th></tr></thead>
+<tbody>
+<tr><td><b>Horizontal X reversals</b></td><td>heading + mount</td><td class="nw">6–18 s</td><td class="nw">6–12, 6–30 s</td><td><code>C01</code>, <code>C02</code></td><td>83–87 s in each of <code>E01</code>–<code>E03</code></td></tr>
+<tr><td><b>Multi-axis</b></td><td>heading + mount</td><td class="nw">58–70 s</td><td class="nw">58–64, 58–82 s</td><td>each evaluation take</td><td>83–87 s of the same take</td></tr>
+<tr><td><b>Reference transform</b></td><td>fixed optical-to-pod</td><td class="nw">34–48 s</td><td>none</td><td><code>C01</code>, <code>C02</code></td><td>83–87 s in each evaluation take</td></tr>
+<tr><td><b>Vertical Z reversals</b></td><td>clock offset only</td><td class="nw">18–30 s</td><td class="nw">18–24, 18–42 s</td><td>each evaluation take</td><td>43–47 s of the same take</td></tr>
+</tbody></table></div>
+<ul>
+<li>Fit separately for each pod, take and window, and freeze the fit before scoring.</li>
+<li>Use one clock alignment for all spatial fits scored on an evaluation take.</li>
+<li>For each pod, compare candidates on the same fresh Mesquite sample IDs that have usable OptiTrack poses.</li>
+<li>Report geodesic orientation RMSE, 95th-percentile angular error, sample count and coverage per pod. State the comparison frame and alignment.</li>
+<li>Record fit and holdout take IDs and the time between them, so drift can be weighed when comparing earlier horizontal fits with in-take fits.</li>
+<li>Vertical reversals constrain timing but leave the heading–mount split ambiguous, so they are never used for spatial calibration.</li>
+</ul>
+</div></section>
+
+<section class="band" id="files"><div class="wrap">
+<h2>Save the native files for every take, including failures</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Where</th><th>File</th><th>Contents</th></tr></thead>
+<tbody>
+<tr><td>Session</td><td><code>session_notes.md</code></td><td>Session ID, operators, time zone, cameras and calibration settings, build IDs, pod and mount map, setup changes, timestamp meanings, sync mode.</td></tr>
+<tr><td>Session</td><td><code>capture_manifest.csv</code></td><td>One row per take, including failed and repeat takes, pointing to the actual filenames.</td></tr>
+<tr><td><code>setup/</code></td><td><code>rig_photo.jpg</code></td><td>Plate axes, pod locations, marker layout and home pose. A separate hinge photo if used.</td></tr>
+<tr><td><code>setup/</code></td><td>Motive calibration and asset export</td><td>Native extensions, named by calibration ID. Any Mesquite calibration JSON and when it was applied.</td></tr>
+<tr><td>Each take</td><td><code>optitrack.tak</code></td><td>The original Motive take. Record any different name in the manifest.</td></tr>
+<tr><td>Each take</td><td><code>optitrack.csv</code></td><td>Full frame range, header on, meters, scale 1, native axes, <code>PLATE</code> position and quaternion, observed markers and sphere tracks.</td></tr>
+<tr><td>Each take</td><td><code>mesquite_serial_raw.bin</code></td><td>Raw serial data for the whole take in its native format.</td></tr>
+<tr><td>Each take</td><td><code>events.csv</code></td><td>Planned cues, observed times, stream or clock, and notes on power cycles, alignment changes and dropouts.</td></tr>
+<tr><td>When available</td><td><code>mesquite_pods.csv</code>, <code>mesquite_browser.csv</code>, <code>mesquite.bvh</code></td><td>Decoded pod quaternions with sequence numbers and timestamps, browser pose timestamps, native BVH.</td></tr>
+<tr><td>When available</td><td><code>mesquite_imu.csv</code>, <code>sync_edges.csv</code></td><td>Raw gyro and accelerometer, and hardware sync timestamps, with units and clock meanings.</td></tr>
+</tbody></table></div>
+<p class="small">For each Mesquite timestamp, record whether it marks acquisition, transmission, arrival or render. Check whether extra logging changes packet delivery. Save later decodes separately under analysis.</p>
+<p class="small" style="margin-bottom:2px"><b>Manifest header</b></p>
+<pre>take_id,condition,attempt,status,calibration_id,optitrack_tak,optitrack_csv,mesquite_raw,mesquite_pods,mesquite_browser,mesquite_bvh,mesquite_imu,sync_edges,events,notes</pre>
+<p class="small" style="margin-bottom:2px"><b>Events header</b></p>
+<pre>event_id,planned_s,observed_time,clock_or_stream,notes</pre>
+</div></section>
+
+<section class="band" id="closeout"><div class="wrap">
+<h2>Check the files before anything is taken down</h2>
+<div class="targets">
+<div><b>≤0.5°</b><span>home pose repeatability over three reseats</span></div>
+<div><b>≤1 mm</b><span>p95 marker-pair distance change</span></div>
+<div><b>≥95%</b><span>usable optical frames per scored block, 456 of 480 for 4 s at 120 Hz</span></div>
+<div><b>≤10 ms</b><span>held-out sync residual at cue B</span></div>
+<div><b>600 s</b><span>untouched hold in <code>S01</code></span></div>
+</div>
+<p class="small mute">A usable frame has a valid <code>PLATE</code> pose and at least three measured, non-collinear plate markers (M1–M4). Use the actual block length and frame rate for the denominator.</p>
+<ol>
+<li>Mark every attempted take in the manifest, including repeats, shortened runs and failures. Record planned skips in the session notes. Match take, pod, build and calibration IDs to saved files.</li>
+<li>Reopen the <code>.tak</code>, the CSV and the raw Mesquite log of at least one passing evaluation take. Check the optical pose moves, the 43–47 s and 83–87 s holdouts are anchored and meet the coverage target, and the 6, 12 and 24 s boundaries are recorded for each calibration take used.</li>
+<li>Find the first peaks of A, B and C in both streams of each scored evaluation take. If the B residual exceeds 10 ms or can't be checked in the lab, flag the timing status, keep the data, and repeat if the cause can be fixed while the setup is up.</li>
+<li>Reopen <code>S01</code> and confirm the full 600 s hold. If hinge takes were captured, check both rigid bodies in one take per condition. Log missing files or unverified fields.</li>
+<li>Copy the session to lab storage. Check file counts and sizes, and open one copied native take with its paired Mesquite log before packing up.</li>
+</ol>
+<div class="sign"><span>Motive operator initials <span class="blank"></span></span><span>Mesquite operator initials <span class="blank"></span></span></div>
+</div></section>
+
+<section class="band" id="after"><div class="wrap">
+<h2>After the pilot: measure the ranges, rerun the sweep, freeze the protocol</h2>
+<div class="two">
+<div>
+<h3 style="margin-top:0">Report</h3>
+<ul>
+<li>Per-pod RMSE, p95, sample count and coverage for every candidate and window, by take, pod and boot</li>
+<li>Initial heading across boots and drift in °/min</li>
+<li>Held-out sync residual and the fitted clock rate</li>
+<li>Packet loss, held samples and sample age</li>
+<li>Pod, browser and BVH streams compared over the same windows, where logs allow</li>
+<li>Pod-top sphere displacement in mm relative to the opening still interval, with usable coverage. Cup slip, mount movement and optical error can each cause a change, so read it with the hardware notes.</li>
+</ul>
+</div>
+<div>
+<h3 style="margin-top:0">Then</h3>
+<ol>
+<li>Replace the assumed timing, loss, drift and optical ranges in the simulation with measured ones. Keep anything unmeasured labeled as an assumption.</li>
+<li>Rerun the Sol sweep with those ranges.</li>
+<li>Choose the shortest calibration motion and window that recovers heading, mount and offset within predefined tolerances.</li>
+<li>Freeze the motion sequence, windows and scoring rules, set the agreement margin, then collect fresh OptiTrack takes for the confirmatory comparison.</li>
+<li>Share the calibration data with Danyal for <code>ml_mesquite</code>, and tell him about any firmware or build change.</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+</main>
+
+<main id="p-cue" hidden>
+<div class="band"><div class="wrap">
+<div class="sheet">
+<h2>Mesquite rigid-plate cue sheet</h2>
+<p class="sheetno">Take ID <span class="blank"></span> · Caller <span class="blank"></span> · <a href="analysis/rigid-plate/LAB_CUE_SHEET.pdf">Print the PDF</a>, one copy per take</p>
+<div class="scroll"><table>
+<tbody>
+<tr><td style="width:9em"><b>Before zero</b></td><td>Enter the same take ID. Confirm Motive and Mesquite are writing. Call zero.</td></tr>
+<tr><td><b>Every tilt</b></td><td>From level, lift the right edge about Y to 10° in 0.3 s. Lower in 0.3 s. Hold level for 0.4 s. Keep yaw and roll at zero.</td></tr>
+</tbody></table></div>
+
+<h3><code>T00</code> · test capture (20 s)</h3>
+<div class="scroll"><table class="cs">
+<thead><tr><th>Timer (s)</th><th>Call out</th><th>Plate motion</th></tr></thead>
+<tbody>
+<tr><td class="nw">0–2</td><td>Hold home</td><td>Hold the plate level.</td></tr>
+<tr class="cuerow"><td class="nw">2–5</td><td>A. One tilt</td><td>Start 2.0 s, peak 2.3 s, level by 2.6 s. Hold to 5 s.</td></tr>
+<tr><td class="nw">5–11</td><td>X turn and back</td><td>Turn about X and return to home.</td></tr>
+<tr><td class="nw">11–17</td><td>Y turn and back</td><td>Turn about Y and return to home.</td></tr>
+<tr><td class="nw">17–20</td><td>Hold. Then stop</td><td>Hold level. At 20 s, stop and save both.</td></tr>
+</tbody></table></div>
+
+<h3><code>E01</code>–<code>E03</code> · the same 110 s script for each take</h3>
+<div class="scroll"><table class="cs">
+<thead><tr><th>Timer (s)</th><th>Call out</th><th>Plate motion</th></tr></thead>
+<tbody>
+<tr><td class="nw">0–2</td><td>Hold home</td><td>Hold the plate level.</td></tr>
+<tr class="cuerow"><td class="nw">2–5</td><td>A. One tilt</td><td>Start 2.0 s, peak 2.3 s, level by 2.6 s. Hold to 5 s.</td></tr>
+<tr><td class="nw">5–8</td><td>Settle</td><td>Stay at home.</td></tr>
+<tr><td class="nw">8–14</td><td>Steady Z turn</td><td>One smooth turn about Z in a single direction at a comfortable pace.</td></tr>
+<tr><td class="nw">14–18</td><td>Home and settle</td><td>Return to home and hold.</td></tr>
+<tr><td class="nw">18–42</td><td>Z reversals</td><td>About ±30°. Repeat 2 s slow out-and-back, then 1 s brisk out-and-back.</td></tr>
+<tr><td class="nw">42–47</td><td>Keep reversing</td><td>Continue Z. Gap 42–43 s. Timing holdout 43–47 s.</td></tr>
+<tr><td class="nw">47–50</td><td>Settle</td><td>Stay at level home before B.</td></tr>
+<tr class="cuerow"><td class="nw">50–54</td><td>B. Two tilts</td><td>Start 50.0 and 51.0 s. Peaks 50.3 and 51.3 s. Level by 51.6 s. Hold to 54 s.</td></tr>
+<tr><td class="nw">54–58</td><td>Settle</td><td>Stay at home.</td></tr>
+<tr><td class="nw">58–82</td><td>X, Y, Z. Repeat</td><td>Block starts at 58, 64, 70 and 76 s. Use 2 s per axis. In blocks 1 and 3 turn slowly. In blocks 2 and 4 turn and return in 1 s, then hold 1 s per axis.</td></tr>
+<tr><td class="nw">82–87</td><td>Keep going</td><td>Continue X/Y/Z. Gap 82–83 s. Multi-axis holdout 83–87 s.</td></tr>
+<tr><td class="nw">87–91</td><td>Settle</td><td>Stay at home.</td></tr>
+<tr><td class="nw">91–103</td><td>Brisk X, Y, Z</td><td>X 91–95 s, Y 95–99 s, Z from 99 s. Finish Z by 102.5 s and hold level.</td></tr>
+<tr class="cuerow"><td class="nw">103–106</td><td>C. Three tilts</td><td>Start 103.0, 104.0, 105.0 s. Peaks 103.3, 104.3, 105.3 s. Level by 105.6 s.</td></tr>
+<tr><td class="nw">106–110</td><td>Hold. Then stop</td><td>Hold level. At 110 s, stop and save both.</td></tr>
+</tbody></table></div>
+<p class="small"><b>Preflight before scored takes.</b> Reopen <code>T00</code>. Check moving <code>PLATE</code> and markers, three pods, and A in both logs.<br><b>Sync landmarks.</b> Log the first tilt peaks in <code>events.csv</code>. Match A and C for alignment and check B.</p>
+</div>
+</div></div>
+</main>
+
+<main id="p-jig" hidden>
+<div class="band"><div class="wrap">
+<p class="small mute">Prototype layout. Use the stated dimensions and transfer the actual hardware hole patterns. <a href="analysis/rigid-plate/MESQUITE_JIG_PLANS.pdf">Print the three-sheet PDF</a>.</p>
+
+<div class="sheet">
+<h2>Square top plate and marker layout</h2>
+<p class="sheetno">Sheet 1 of 3 · three fixed pod mounts, four plate markers, optional spheres on the pod tops</p>
+<div class="two wide">
+<div><div id="jig-plate"></div><p class="small mute">Top view at level home. (0, 0) at the near-left corner, +Z out of the page. The operator stands at the near edge. Pod footprints are schematic.</p></div>
+<div>
+<div class="scroll"><table>
+<thead><tr><th>Item</th><th class="n">X (mm)</th><th class="n">Y (mm)</th></tr></thead>
+<tbody>
+<tr><td>M1</td><td class="n">20</td><td class="n">20</td></tr>
+<tr><td>M2</td><td class="n">234</td><td class="n">26</td></tr>
+<tr><td>M3</td><td class="n">218</td><td class="n">230</td></tr>
+<tr><td>M4</td><td class="n">56</td><td class="n">218</td></tr>
+<tr><td>P1</td><td class="n">70</td><td class="n">73</td></tr>
+<tr><td>P2</td><td class="n">135</td><td class="n">152</td></tr>
+<tr><td>P3</td><td class="n">200</td><td class="n">76</td></tr>
+<tr><td><b>Yaw centre</b></td><td class="n">130</td><td class="n">130</td></tr>
+</tbody></table></div>
+<ul class="small">
+<li><b>M1–M4</b> are the fixed <code>PLATE</code> marker centres. M1–M3 share a post height. Place M4's sphere centre about 15 mm higher.</li>
+<li><b>Open circles</b> are the optional 3/4 in suction-cup spheres, seated directly on the pod tops and mapped to <code>P1_TOP</code>, <code>P2_TOP</code>, <code>P3_TOP</code>.</li>
+<li><b>The cross</b> is the yaw bearing centre, projected from below.</li>
+<li><b>Hinge stations</b> are 65 and 195 mm along each marked edge. Fit the actual leaves and fasteners to the wood before drilling.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="sheet">
+<h2>Flush stack and hinge assembly</h2>
+<p class="sheetno">Sheet 2 of 3 · at level home the three square layers close face-to-face above the yaw bearing</p>
+<div class="two wide">
+<div>
+<h3 style="margin-top:0">Front elevation at level home</h3>
+<p class="small mute">Looking from the near edge along +Y. Layer thickness exaggerated.</p>
+<svg class="dwg" viewBox="0 0 420 270" role="img" aria-label="Front elevation of the base, yaw bearing, rotating deck, roll layer and sensor plate">
+<g stroke="var(--ink)" stroke-width="1.2"><rect x="93" y="80" width="234" height="26" fill="var(--blue-t)"/><rect x="93" y="106" width="234" height="26" fill="var(--soft)"/><rect x="93" y="132" width="234" height="26" fill="var(--soft)"/><rect x="160" y="158" width="100" height="36" fill="var(--bg)"/><rect x="30" y="194" width="360" height="26" fill="var(--soft)"/></g>
+<line x1="210" y1="60" x2="210" y2="244" stroke="var(--blue)" stroke-dasharray="5 4"/>
+<g fill="none" stroke="var(--blue)"><circle cx="210" cy="236" r="7"/><line x1="200" y1="236" x2="220" y2="236"/></g>
+<g font-size="14" fill="var(--ink)" text-anchor="middle"><text x="210" y="98" font-weight="600">T  Sensor plate</text><text x="210" y="124" font-weight="600">R  Roll layer</text><text x="210" y="150" font-weight="600">Y  Rotating deck</text><text x="210" y="181">Yaw bearing</text><text x="210" y="212" font-weight="600">B  Stationary base</text><text x="210" y="262" fill="var(--blue)">Yaw axis through T centre at home</text><text x="300" y="30">Pods and markers on T</text></g>
+<path d="M300 38v38m-4-6 4 6 4-6" fill="none" stroke="var(--ink)"/>
+<circle cx="93" cy="106" r="5" fill="var(--red)"/>
+<g stroke="var(--red)" stroke-width="4"><line x1="140" y1="132" x2="163" y2="132"/><line x1="257" y1="132" x2="280" y2="132"/></g>
+<g font-size="14" fill="var(--red)" text-anchor="end"><text x="82" y="110">Y pin</text><text x="82" y="137">X pins</text></g>
+</svg>
+</div>
+<div>
+<h3 style="margin-top:0">Hinge section at home, enlarged</h3>
+<svg class="dwg" viewBox="0 0 340 105" role="img" aria-label="Hinge section with recessed leaves and barrel outside the edge">
+<g stroke="var(--ink)" fill="var(--soft)"><rect x="60" y="20" width="140" height="28"/><rect x="60" y="48" width="140" height="28"/></g>
+<rect x="60" y="45" width="70" height="6" fill="var(--bg)" stroke="var(--blue)"/>
+<circle cx="52" cy="48" r="7" fill="var(--blue)"/>
+<g stroke="var(--mute)"><line x1="128" y1="47" x2="206" y2="34"/><line x1="185" y1="48" x2="206" y2="66"/><line x1="48" y1="56" x2="40" y2="84"/></g>
+<g font-size="13" fill="var(--ink)"><text x="210" y="38">recessed leaves</text><text x="210" y="72">faces meet at zero</text><text x="8" y="98">barrel outside the edge</text></g>
+</svg>
+<p class="small">Fit the recess to the actual folded hinge and test it on scrap before routing the panels.</p>
+<div class="dwgs">
+<div>
+<b class="small">Roll, X opening</b>
+<svg class="dwg" viewBox="0 0 220 140" role="img" aria-label="Roll opening to 30 or 45 degrees"><line x1="30" y1="115" x2="200" y2="115" stroke="var(--mute)" stroke-dasharray="4 4"/><line x1="30" y1="115" x2="169" y2="35" stroke="var(--mute)" stroke-dasharray="4 4"/><line x1="30" y1="115" x2="136" y2="9" stroke="var(--blue)" stroke-width="2.5"/><circle cx="30" cy="115" r="5" fill="var(--ink)"/><g font-size="14" fill="var(--ink)"><text x="190" y="108">0°</text><text x="172" y="38">30°</text><text x="142" y="16" fill="var(--blue)" font-weight="600">45°</text></g></svg>
+<p class="small mute">Side view along X, pivot at the near edge. The far edge of R and T lifts. T stays locked to R.</p>
+</div>
+<div>
+<b class="small">Pitch, Y opening</b>
+<svg class="dwg" viewBox="0 0 220 140" role="img" aria-label="Pitch opening to 30 or 45 degrees"><line x1="30" y1="115" x2="200" y2="115" stroke="var(--mute)" stroke-dasharray="4 4"/><line x1="30" y1="115" x2="169" y2="35" stroke="var(--mute)" stroke-dasharray="4 4"/><line x1="30" y1="115" x2="136" y2="9" stroke="var(--blue)" stroke-width="2.5"/><circle cx="30" cy="115" r="5" fill="var(--ink)"/><g font-size="14" fill="var(--ink)"><text x="190" y="108">0°</text><text x="172" y="38">30°</text><text x="142" y="16" fill="var(--blue)" font-weight="600">45°</text></g></svg>
+<p class="small mute">Front view along Y, pivot at the left edge. The right edge of T lifts. R stays level.</p>
+</div>
+</div>
+<p class="small">The 30° and 45° lines are travel choices. Set the chosen endpoint with an angle gauge while the other two axes are locked at home.</p>
+</div>
+</div>
+</div>
+
+<div class="sheet">
+<h2>Cut list and build sequence</h2>
+<p class="sheetno">Sheet 3 of 3 · check fit with the actual bearing, hinges, cradles and marker posts before drilling</p>
+<div class="two">
+<div>
+<h3 style="margin-top:0">Plywood cut list</h3>
+<table>
+<thead><tr><th>Part</th><th class="n">Size (mm)</th><th class="n">Qty</th></tr></thead>
+<tbody>
+<tr><td>B stationary base</td><td class="n">400 × 400 × 18</td><td class="n">1</td></tr>
+<tr><td>Y rotating deck</td><td class="n">260 × 260 × 18</td><td class="n">1</td></tr>
+<tr><td>R roll layer</td><td class="n">260 × 260 × 18</td><td class="n">1</td></tr>
+<tr><td>T sensor plate</td><td class="n">260 × 260 × 18</td><td class="n">1</td></tr>
+</tbody></table>
+<h3>Hardware to fit</h3>
+<ul class="small">
+<li>One turntable bearing, yaw stops, and a yaw-zero latch or indexing pin</li>
+<li>Four recess-mount book hinges, two per joint, with leaves that close face-to-face</li>
+<li>Side latches for level home, and adjustable travel stops or limit straps for both tilts</li>
+<li>Three pod cradles, four marker posts, edge handholds and flush-head fasteners</li>
+</ul>
+<h3>Clearance check</h3>
+<p class="small">The flat deck corners sweep about 184 mm from the yaw centre. Allow more room for barrels, handles and hands. Check that the underside of T has no protruding pod hardware and that both joints close without rocking.</p>
+<p class="small">Keep the base fixed to the bench. Use a smooth hand-guided reversal near the end of travel and keep fingers clear of the closing edges.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Assembly and dry run</h3>
+<ol>
+<li><b>Centre the yaw bearing</b> at (200, 200) on B and (130, 130) on Y. Transfer its actual hole pattern. Fit a pointer, set yaw stops at ±30°, and lock 0° with a latch outside the bearing race.</li>
+<li><b>Fit roll along the near edge.</b> Join Y to R along X with hinges 65 and 195 mm from the left end. Test the folded hardware in scrap first. Recess the leaves and screw heads, leaving the barrels outboard and aligned.</li>
+<li><b>Fit pitch along the left edge.</b> Join R to T along Y with hinges 65 and 195 mm from the near end. Keep the two screw patterns clear on R. Lock each joint shut with a side latch and set the travel limiter to 30° or 45°.</li>
+<li><b>Attach and identify the payload.</b> Transfer the square layout. Fix M1–M4 to T and recess any fasteners on its underside. Seat the optional 3/4 in suction-cup spheres directly on the pod tops. Leave slack for leads.</li>
+<li><b>Run <code>T00</code> and check all axes.</b> Level B with both tilts fully closed. Lock the other axes for each 0° → stop → 0° sweep. Verify flat home and visibility at both angles, inspect cup seating, and reopen the export. Log actual travel and speed.</li>
+</ol>
+</div>
+</div>
+</div>
+</div></div>
+</main>
+
+<footer class="band"><div class="wrap">
+<p>Compiled from the project's lab checklist, pilot protocol, plate build guide, OptiTrack setup guide, jig plans and the Sol run records for jobs 3417548 and 3417879, in <code>analysis/rigid-plate/</code>. Where this page and those files differ, the files are current. Source: <a href="https://github.com/jordan77-lang/Mesquitedata-work">github.com/jordan77-lang/Mesquitedata-work</a>.</p>
+</div></footer>
+
+<script>
+{
+const session=[[0,20,'Setup and T00','Approve plate, cameras and pods. Run and reopen the 20 s test.',''],[20,35,'Boots and calibration','B01–B03 cold boots, then C01 and C02',''],[35,65,'Evaluation','E01, E02, E03 at 110 s each',''],[65,80,'Static drift','S01: 620 s with a 600 s untouched hold',''],[80,105,'Retakes or hinge','Repeat failed required takes first, then H01–H04','opt'],[105,120,'Check and back up','Reopen files, verify sync and coverage, copy to storage','chk']];
+document.getElementById('gantt').innerHTML=session.map(([a,b,t,d,k])=>`<div class="g"><div class="gt">${a}–${b} min</div><div class="gb"><span class="${k}" style="left:${a/1.2}%;width:${(b-a)/1.2}%"></span></div><div class="gx"><b>${t}</b><span>${d}</span></div></div>`).join('');
+document.getElementById('gax').innerHTML=[0,30,60,90,120].map((t,i)=>`<span style="left:${t/1.2}%;transform:translateX(${i==0?0:i==4?-100:-50}%)">${t} min</span>`).join('');
+
+const tl=(id,T,step,lanes)=>{
+  const pc=x=>(x/T*100).toFixed(3);
+  let h=lanes.map(([lab,items])=>`<div class="lane"><div class="ll">${lab}</div><div class="tr">${items.map(it=>it.length==1?`<span class="pk" style="left:${pc(it[0])}%"></span>`:`<span class="seg ${it[3]}" style="left:${pc(it[0])}%;width:${pc(it[1]-it[0])}%" title="${it[0]}–${it[1]} s ${it[2]}">${it[2]}</span>`).join('')}</div></div>`).join('');
+  let ticks=[];for(let t=0,i=0;t<=T;t+=step,i++)ticks.push(`<span class="${i%2?'odd':''}" style="left:${pc(t)}%;transform:translateX(${t==0?0:t+step>T?-100:-50}%)">${t}${t+step>T?' s':''}</span>`);
+  h+=`<div class="lane ax"><div class="ll"></div><div class="tr">${ticks.join('')}</div></div>`;
+  document.getElementById(id).innerHTML=h;
+};
+tl('tl-t00',20,2,[['Motion',[[0,2,'hold','hold'],[5,11,'X turn','mot'],[11,17,'Y turn','mot'],[17,20,'home','hold']]],['Sync cue',[[2,5,'A','cue'],[2.3]]]]);
+tl('tl-c',55,5,[['Motion',[[0,3,'hold','hold'],[6,30,'X reversals, slow and brisk','mot'],[34,48,'mixed X/Y/Z','mot'],[52,55,'hold','hold']]],['Sync cues',[[3,6,'A','cue'],[30,34,'B','cue'],[48,52,'C','cue']]],['6 s fit',[[6,12,'6 s','fit']]],['12 s fit (lead)',[[6,18,'12 s lead','fit']]],['24 s fit',[[6,30,'24 s','fit']]],['Reference',[[34,48,'fixed transform','ref']]]]);
+tl('tl-e',110,10,[['Motion',[[0,2,'','hold'],[5,8,'','hold'],[8,14,'steady Z','mot'],[14,18,'','hold'],[18,47,'Z reversals (timing)','mot'],[47,50,'','hold'],[54,58,'','hold'],[58,87,'multi-axis X/Y/Z','mot'],[87,91,'','hold'],[91,103,'speed checks','mot'],[106,110,'','hold']]],['Sync cues',[[2,5,'A','cue'],[50,54,'B','cue'],[103,106,'C','cue'],[2.3],[50.3],[51.3],[103.3],[104.3],[105.3]]],['6 s fits',[[18,24,'','fit'],[58,64,'','fit']]],['12 s fits (lead)',[[18,30,'timing','fit'],[58,70,'spatial','fit']]],['24 s fits',[[18,42,'timing','fit'],[58,82,'spatial','fit']]],['Holdouts',[[42,43,'','gap'],[43,47,'','out'],[82,83,'','gap'],[83,87,'','out']]]]);
+tl('tl-s',620,60,[['Motion',[[0,5,'','hold'],[10,610,'untouched still hold, 600 s','hold'],[615,620,'','hold']]],['Sync cues',[[5,10,'','cue'],[610,615,'','cue']]]]);
+tl('tl-h',44,4,[['Motion',[[0,2,'','hold'],[5,20,'slow','mot'],[24,36,'brisk','mot'],[40,44,'settle','hold']]],['Sync cues',[[2,5,'A','cue'],[20,24,'B','cue'],[36,40,'C','cue']]]]);
+
+const sim=[['6 s',0.401,0.359],['12 s (lead)',0.220,0.129],['24 s',0.604,0.549]],M=0.8;
+document.getElementById('sim').innerHTML=sim.map(([l,f,d])=>`<div class="sr"><div class="l">${l}</div><div class="t"><i class="f" style="left:${f/M*100}%"></i><i class="d" style="left:${d/M*100}%"></i></div><div class="v">${f.toFixed(3)} / ${d.toFixed(3)}</div></div>`).join('')+`<div class="sr"><div class="l mute">12 s, stock</div><div class="t"><i class="f" style="left:${0.674/M*100}%;border-color:var(--mute)"></i></div><div class="v mute">0.674</div></div><div class="sr" style="border:0"><div></div><div class="t" style="background:none;font-size:13px;color:var(--mute)"><span style="position:absolute;left:0">0°</span><span style="position:absolute;left:50%;transform:translateX(-50%)">0.4°</span><span style="position:absolute;right:0">0.8°</span></div><div class="v mute">flagged / decode</div></div>`;
+
+const box=document.getElementById('tilt');
+const drawTilt=()=>{
+  const W=box.clientWidth,H=box.clientHeight,l=44,r=14,t=36,b=30,t0=-0.3,t1=3.1;
+  const x=s=>l+(s-t0)/(t1-t0)*(W-l-r),y=a=>H-b-a/10*(H-t-b);
+  const ang=s=>{if(s<0||s>=3)return 0;const p=s%1;return p<0.3?10*Math.sin(p/0.3*Math.PI/2):p<0.6?10*Math.cos((p-0.3)/0.3*Math.PI/2):0};
+  let d='';for(let i=0;i<=340;i++){const s=t0+(t1-t0)*i/340;d+=(i?'L':'M')+x(s).toFixed(1)+' '+y(ang(s)).toFixed(1)}
+  const ticks=[0,1,2,3].map(s=>`<line x1="${x(s)}" x2="${x(s)}" y1="${H-b}" y2="${H-b+5}" stroke="var(--mute)"/><text x="${x(s)}" y="${H-8}" font-size="13" fill="var(--mute)" text-anchor="middle">${s} s</text>`).join('');
+  const peaks=[1.3,2.3].map(s=>`<circle cx="${x(s)}" cy="${y(10)}" r="4.5" fill="var(--bg)" stroke="var(--amber)" stroke-width="2"/>`).join('');
+  box.innerHTML=`<svg aria-label="Three tilt profile"><line x1="${l}" x2="${W-r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--rule)"/><line x1="${l}" x2="${W-r}" y1="${y(10)}" y2="${y(10)}" stroke="var(--rule)" stroke-dasharray="3 4"/><text x="${l-8}" y="${y(10)+4}" font-size="13" fill="var(--mute)" text-anchor="end">10°</text><text x="${l-8}" y="${y(0)+4}" font-size="13" fill="var(--mute)" text-anchor="end">level</text>${ticks}<path d="${d}" fill="none" stroke="var(--amber)" stroke-width="2.5"/>${peaks}<line x1="${x(0.3)}" x2="${x(0.3)}" y1="${y(10)}" y2="${t-16}" stroke="var(--red)"/><circle cx="${x(0.3)}" cy="${y(10)}" r="5.5" fill="var(--red)"/><text x="${x(0.3)+6}" y="${t-18}" font-size="13" fill="var(--red)" font-weight="600">first peak: alignment time</text></svg>`;
+};
+const tiltObs=new ResizeObserver(drawTilt);tiltObs.observe(box);
+
+document.querySelectorAll('table.stack').forEach(tb=>{const hs=[...tb.querySelectorAll('thead th')].map(h=>h.textContent);tb.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.setAttribute('data-l',hs[i]||'')))});
+
+document.getElementById('jig-plate').innerHTML=document.getElementById('plate-svg').outerHTML.replace('id="plate-svg"','');
+const panels={'protocol':'p-protocol','cue-sheet':'p-cue','jig-plans':'p-jig'};
+const showTab=()=>{
+  const h=decodeURIComponent(location.hash.slice(1));
+  const own=document.getElementById(h);
+  let key='protocol';
+  if(panels[h])key=h;else if(own)for(const k in panels)if(document.getElementById(panels[k]).contains(own))key=k;
+  for(const k in panels)document.getElementById(panels[k]).hidden=k!==key;
+  document.querySelectorAll('.tabs a[data-tab]').forEach(a=>{if(a.dataset.tab===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(panels[h])window.scrollTo(0,0);else if(own)own.scrollIntoView();
+};
+window.addEventListener('hashchange',showTab);showTab();
+}
+</script>
+</body>
+</html>

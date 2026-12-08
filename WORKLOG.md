@@ -11,6 +11,11 @@ Newest entries first. Each entry: what was done, what was learned, what's next.
   each clone's URL and commit. `.gitattributes` turns off line-ending conversion so source hashes
   and PDFs stay byte-identical.
 - Open decision: whether raw captures belong on GitHub. The repo is public and the files are large.
+- Hosted the protocol page with GitHub Pages from `main` at
+  https://jordan77-lang.github.io/Mesquitedata-work/. [index.html](index.html) is the standalone
+  version of the claude.ai artifact. It links to the PDFs and the Word file in `analysis/rigid-plate/`
+  and includes a Word download. `.nojekyll` makes Pages serve the files as they are. When the protocol
+  changes, update both the artifact and `index.html`.
 
 ## 2026-12-08 · Single-page pilot protocol for the lab team
 
