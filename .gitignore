@@ -1,0 +1,17 @@
+# Raw paired captures: large and read-only. Kept locally, not in git.
+Capture Data/
+
+# Upstream and related repos: separate git histories (see README for URLs)
+Mesquite repo/
+Pi dongle/
+Related repos/
+
+# Local tool state
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+
+# Office lock files
+~$*

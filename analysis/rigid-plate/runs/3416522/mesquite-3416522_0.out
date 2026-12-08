@@ -1,0 +1,24 @@
+{
+  "task": 0,
+  "source_sha256": "d3ded4d2af4e3621ae8204c649599292dbebf00484ca820b71042e60b3f3d149",
+  "results": [
+    {
+      "motion": "steady",
+      "seed": 1,
+      "noise_deg_per_axis": 0.015,
+      "optical_hz": 120,
+      "pod_hz": 32,
+      "true_offset_ms": 37,
+      "fitted_offset_ms": -90.8,
+      "offset_abs_error_ms": 127.8,
+      "true_mount_deg": 14,
+      "mount_geodesic_error_deg": 12.780018,
+      "calibration_rmse_deg": 0.032031,
+      "heldout_rmse_deg": 0.033824,
+      "coarse_near_min_offset_span_ms": 200,
+      "near_min_rmse_tolerance_deg": 0.01,
+      "fit_samples": 204,
+      "heldout_samples": 126
+    }
+  ]
+}

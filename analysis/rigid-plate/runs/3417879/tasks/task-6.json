@@ -1,0 +1,563 @@
+{
+  "schema": 3,
+  "task": 6,
+  "motion": "vertical_steady",
+  "fit_duration_s": 6,
+  "profile": "stress",
+  "pipeline": "decode_stamp",
+  "v2_input_sha256": "7807dcccade71ca220ebaca402dde32093832e7e7fb134da9fae7bd4200a6f10",
+  "source_sha256": {
+    "fixture.py": "d3ded4d2af4e3621ae8204c649599292dbebf00484ca820b71042e60b3f3d149",
+    "sweep.py": "5df78bc4f1306854511cc17404c5d1b0297fd820bc230896311890d77005b53d",
+    "summarize.py": "e7d988d6fd4c21528a216c1e1120f366f20254878fec55b184e26d78a5de906f",
+    "fixture_v2.py": "44198c163a3c49b5834da8404a1541f6ed196f3978193d31066255adaabea929",
+    "sweep_v2.py": "2d95fb3bf89836f5511f445db22eb1be87c08eb137793a45929aeaba9af3f584",
+    "summarize_v2.py": "3a3374d4229487c0961a0c5af752eac80d14397dce7a06859989d2f7e1fb2150",
+    "sweep_v2.sbatch": "6ac433fa7f92f2d5a6f67b871ee661be9256812bb3fad6be5b36237f6ea4b4c1",
+    "oracle_v3.py": "1fa03eb7d007f0c4b2c1340fcf7fbe9dd1779a8a88d2285a90428de07207993f",
+    "summarize_v3.py": "ea00a63f8c7c5e645a6d107eea8141b80c8b1a7d875c109b031bc32d8248add1",
+    "sweep_v3.sbatch": "a38153955be2272dae79c50ce7e9b936145342ed58b685468ec3e951fcee426b"
+  },
+  "trials": [
+    {
+      "injected_offset_ms": -73.3,
+      "mount_deg": 0,
+      "seed": 101,
+      "common_fresh_samples": 101,
+      "sample_ids_sha256": "c6af231a5a39466b03beb0f549d2e6f412de72935ee37ae76d9e01a277bccf69",
+      "fitted_rmse_deg": 55.84566761364947,
+      "oracle_rmse_deg": 1.7936944489771214,
+      "excess_rmse_deg": 54.05197316467235
+    },
+    {
+      "injected_offset_ms": -73.3,
+      "mount_deg": 0,
+      "seed": 102,
+      "common_fresh_samples": 109,
+      "sample_ids_sha256": "d79d286ca05a1456f093e073e999b8963a4e6e99f13b47b8e5cf7340bc4878d8",
+      "fitted_rmse_deg": 3.5258000972540673,
+      "oracle_rmse_deg": 1.6648875801084104,
+      "excess_rmse_deg": 1.8609125171456569
+    },
+    {
+      "injected_offset_ms": -73.3,
+      "mount_deg": 0,
+      "seed": 103,
+      "common_fresh_samples": 116,
+      "sample_ids_sha256": "eb7ea37c20914568a510bab5e218f1cbfb10da9ca398d05665109b151452a7bf",
+      "fitted_rmse_deg": 19.077307660958216,
+      "oracle_rmse_deg": 1.3490568608447366,
+      "excess_rmse_deg": 17.72825080011348
+    },
+    {
+      "injected_offset_ms": -73.3,
+      "mount_deg": 0,
+      "seed": 104,
+      "common_fresh_samples": 111,
+      "sample_ids_sha256": "7c3d268e04f04fd4a1b99d42f0a689cd1b6f9290a1a8b97247ae0c95fb55849c",
+      "fitted_rmse_deg": 70.70645191234387,
+      "oracle_rmse_deg": 1.6335071324279444,
+      "excess_rmse_deg": 69.07294477991591
+    },
+    {
+      "injected_offset_ms": -73.3,
+      "mount_deg": 0,
+      "seed": 105,
+      "common_fresh_samples": 116,
+      "sample_ids_sha256": "5e835067369bdba02b6a73e1b651de6c08dfeec23e25cf62b03b6c4fbe75c9c1",
+      "fitted_rmse_deg": 40.39390882515686,
+      "oracle_rmse_deg": 1.3118768092625042,
+      "excess_rmse_deg": 39.082032015894356
+    },
+    {
+      "injected_offset_ms": -73.3,
+      "mount_deg": 0,
+      "seed": 106,
+      "common_fresh_samples": 122,
+      "sample_ids_sha256": "50e239b0ede017f44e14fba7cdc8c771fef0b17f5403bd63c69b9ca1c8bf533d",
+      "fitted_rmse_deg": 27.082870100559767,
+      "oracle_rmse_deg": 1.6669913910754084,
+      "excess_rmse_deg": 25.415878709484357
+    },
+    {
+      "injected_offset_ms": -73.3,
+      "mount_deg": 10,
+      "seed": 101,
+      "common_fresh_samples": 101,
+      "sample_ids_sha256": "c6af231a5a39466b03beb0f549d2e6f412de72935ee37ae76d9e01a277bccf69",
+      "fitted_rmse_deg": 53.494870187766715,
+      "oracle_rmse_deg": 1.7937244690433525,
+      "excess_rmse_deg": 51.70114571872336
+    },
+    {
+      "injected_offset_ms": -73.3,
+      "mount_deg": 10,
+      "seed": 102,
+      "common_fresh_samples": 109,
+      "sample_ids_sha256": "d79d286ca05a1456f093e073e999b8963a4e6e99f13b47b8e5cf7340bc4878d8",
+      "fitted_rmse_deg": 2.7725065384611027,
+      "oracle_rmse_deg": 1.6656193782338855,
+      "excess_rmse_deg": 1.1068871602272172
+    },
+    {
+      "injected_offset_ms": -73.3,
+      "mount_deg": 10,
+      "seed": 103,
+      "common_fresh_samples": 116,
+      "sample_ids_sha256": "eb7ea37c20914568a510bab5e218f1cbfb10da9ca398d05665109b151452a7bf",
+      "fitted_rmse_deg": 18.50164762012975,
+      "oracle_rmse_deg": 1.3489088810448833,
+      "excess_rmse_deg": 17.152738739084864
+    },
+    {
+      "injected_offset_ms": -73.3,
+      "mount_deg": 10,
+      "seed": 104,
+      "common_fresh_samples": 111,
+      "sample_ids_sha256": "7c3d268e04f04fd4a1b99d42f0a689cd1b6f9290a1a8b97247ae0c95fb55849c",
+      "fitted_rmse_deg": 70.24077786295481,
+      "oracle_rmse_deg": 1.6357518294177102,
+      "excess_rmse_deg": 68.6050260335371
+    },
+    {
+      "injected_offset_ms": -73.3,
+      "mount_deg": 10,
+      "seed": 105,
+      "common_fresh_samples": 116,
+      "sample_ids_sha256": "5e835067369bdba02b6a73e1b651de6c08dfeec23e25cf62b03b6c4fbe75c9c1",
+      "fitted_rmse_deg": 38.79635444175981,
+      "oracle_rmse_deg": 1.3133335097872423,
+      "excess_rmse_deg": 37.48302093197257
+    },
+    {
+      "injected_offset_ms": -73.3,
+      "mount_deg": 10,
+      "seed": 106,
+      "common_fresh_samples": 122,
+      "sample_ids_sha256": "50e239b0ede017f44e14fba7cdc8c771fef0b17f5403bd63c69b9ca1c8bf533d",
+      "fitted_rmse_deg": 27.375349310791048,
+      "oracle_rmse_deg": 1.6669641049334292,
+      "excess_rmse_deg": 25.708385205857617
+    },
+    {
+      "injected_offset_ms": -73.3,
+      "mount_deg": 20,
+      "seed": 101,
+      "common_fresh_samples": 101,
+      "sample_ids_sha256": "c6af231a5a39466b03beb0f549d2e6f412de72935ee37ae76d9e01a277bccf69",
+      "fitted_rmse_deg": 51.17163555305047,
+      "oracle_rmse_deg": 1.7937022367842246,
+      "excess_rmse_deg": 49.377933316266244
+    },
+    {
+      "injected_offset_ms": -73.3,
+      "mount_deg": 20,
+      "seed": 102,
+      "common_fresh_samples": 109,
+      "sample_ids_sha256": "d79d286ca05a1456f093e073e999b8963a4e6e99f13b47b8e5cf7340bc4878d8",
+      "fitted_rmse_deg": 3.5877938705195267,
+      "oracle_rmse_deg": 1.6666551548284054,
+      "excess_rmse_deg": 1.9211387156911213
+    },
+    {
+      "injected_offset_ms": -73.3,
+      "mount_deg": 20,
+      "seed": 103,
+      "common_fresh_samples": 116,
+      "sample_ids_sha256": "eb7ea37c20914568a510bab5e218f1cbfb10da9ca398d05665109b151452a7bf",
+      "fitted_rmse_deg": 19.488770213636858,
+      "oracle_rmse_deg": 1.3491265989633776,
+      "excess_rmse_deg": 18.13964361467348
+    },
+    {
+      "injected_offset_ms": -73.3,
+      "mount_deg": 20,
+      "seed": 104,
+      "common_fresh_samples": 111,
+      "sample_ids_sha256": "7c3d268e04f04fd4a1b99d42f0a689cd1b6f9290a1a8b97247ae0c95fb55849c",
+      "fitted_rmse_deg": 68.86056236437612,
+      "oracle_rmse_deg": 1.63775103198815,
+      "excess_rmse_deg": 67.22281133238798
+    },
+    {
+      "injected_offset_ms": -73.3,
+      "mount_deg": 20,
+      "seed": 105,
+      "common_fresh_samples": 116,
+      "sample_ids_sha256": "5e835067369bdba02b6a73e1b651de6c08dfeec23e25cf62b03b6c4fbe75c9c1",
+      "fitted_rmse_deg": 37.49130931684421,
+      "oracle_rmse_deg": 1.314401726424532,
+      "excess_rmse_deg": 36.176907590419674
+    },
+    {
+      "injected_offset_ms": -73.3,
+      "mount_deg": 20,
+      "seed": 106,
+      "common_fresh_samples": 122,
+      "sample_ids_sha256": "50e239b0ede017f44e14fba7cdc8c771fef0b17f5403bd63c69b9ca1c8bf533d",
+      "fitted_rmse_deg": 27.787797422095505,
+      "oracle_rmse_deg": 1.6674130579310291,
+      "excess_rmse_deg": 26.120384364164476
+    },
+    {
+      "injected_offset_ms": 12.7,
+      "mount_deg": 0,
+      "seed": 101,
+      "common_fresh_samples": 101,
+      "sample_ids_sha256": "a9e4d19828413d44e383aa8a4ac388465efd8d72b7ce20a330b45c45476fdd9f",
+      "fitted_rmse_deg": 55.17393950538493,
+      "oracle_rmse_deg": 1.7926569875156997,
+      "excess_rmse_deg": 53.38128251786923
+    },
+    {
+      "injected_offset_ms": 12.7,
+      "mount_deg": 0,
+      "seed": 102,
+      "common_fresh_samples": 109,
+      "sample_ids_sha256": "bd049fd8126a1ffdb50f4931c3b2870b60e5d29c1b58ce954521ce45e52f392b",
+      "fitted_rmse_deg": 3.703484732926397,
+      "oracle_rmse_deg": 1.700658671946613,
+      "excess_rmse_deg": 2.0028260609797837
+    },
+    {
+      "injected_offset_ms": 12.7,
+      "mount_deg": 0,
+      "seed": 103,
+      "common_fresh_samples": 116,
+      "sample_ids_sha256": "8f925bc5a31561442355cbfcd504e36bbac2657cb2b9117d24e3aa89bea29edf",
+      "fitted_rmse_deg": 18.442249411363306,
+      "oracle_rmse_deg": 1.3621210656776341,
+      "excess_rmse_deg": 17.080128345685672
+    },
+    {
+      "injected_offset_ms": 12.7,
+      "mount_deg": 0,
+      "seed": 104,
+      "common_fresh_samples": 113,
+      "sample_ids_sha256": "bd30751a53a47282ee17e65bf4bb9039247fbf69384d2348ee4bc3a67a05a61b",
+      "fitted_rmse_deg": 70.07532897860655,
+      "oracle_rmse_deg": 1.6136194599241673,
+      "excess_rmse_deg": 68.46170951868238
+    },
+    {
+      "injected_offset_ms": 12.7,
+      "mount_deg": 0,
+      "seed": 105,
+      "common_fresh_samples": 115,
+      "sample_ids_sha256": "7227755187bd1b1af3dcd56b3cdf55e2f88a7560dfe0cf49c21289b59912fe0a",
+      "fitted_rmse_deg": 68.19678620976362,
+      "oracle_rmse_deg": 1.3269017456250898,
+      "excess_rmse_deg": 66.86988446413852
+    },
+    {
+      "injected_offset_ms": 12.7,
+      "mount_deg": 0,
+      "seed": 106,
+      "common_fresh_samples": 122,
+      "sample_ids_sha256": "ebd0fca9fc665ba316330a7477074d0fd4f1afef2910586a18f64d5be0c62c7b",
+      "fitted_rmse_deg": 25.26578916891735,
+      "oracle_rmse_deg": 1.6942242441244766,
+      "excess_rmse_deg": 23.571564924792874
+    },
+    {
+      "injected_offset_ms": 12.7,
+      "mount_deg": 10,
+      "seed": 101,
+      "common_fresh_samples": 101,
+      "sample_ids_sha256": "a9e4d19828413d44e383aa8a4ac388465efd8d72b7ce20a330b45c45476fdd9f",
+      "fitted_rmse_deg": 52.87452039403456,
+      "oracle_rmse_deg": 1.7926128811298632,
+      "excess_rmse_deg": 51.0819075129047
+    },
+    {
+      "injected_offset_ms": 12.7,
+      "mount_deg": 10,
+      "seed": 102,
+      "common_fresh_samples": 109,
+      "sample_ids_sha256": "bd049fd8126a1ffdb50f4931c3b2870b60e5d29c1b58ce954521ce45e52f392b",
+      "fitted_rmse_deg": 2.818808085054149,
+      "oracle_rmse_deg": 1.7009644139995417,
+      "excess_rmse_deg": 1.1178436710546071
+    },
+    {
+      "injected_offset_ms": 12.7,
+      "mount_deg": 10,
+      "seed": 103,
+      "common_fresh_samples": 116,
+      "sample_ids_sha256": "8f925bc5a31561442355cbfcd504e36bbac2657cb2b9117d24e3aa89bea29edf",
+      "fitted_rmse_deg": 18.222348459377958,
+      "oracle_rmse_deg": 1.3617378576673558,
+      "excess_rmse_deg": 16.8606106017106
+    },
+    {
+      "injected_offset_ms": 12.7,
+      "mount_deg": 10,
+      "seed": 104,
+      "common_fresh_samples": 113,
+      "sample_ids_sha256": "bd30751a53a47282ee17e65bf4bb9039247fbf69384d2348ee4bc3a67a05a61b",
+      "fitted_rmse_deg": 70.77263157187267,
+      "oracle_rmse_deg": 1.6150967118207074,
+      "excess_rmse_deg": 69.15753486005195
+    },
+    {
+      "injected_offset_ms": 12.7,
+      "mount_deg": 10,
+      "seed": 105,
+      "common_fresh_samples": 115,
+      "sample_ids_sha256": "7227755187bd1b1af3dcd56b3cdf55e2f88a7560dfe0cf49c21289b59912fe0a",
+      "fitted_rmse_deg": 70.05000972124753,
+      "oracle_rmse_deg": 1.3284650900118045,
+      "excess_rmse_deg": 68.72154463123573
+    },
+    {
+      "injected_offset_ms": 12.7,
+      "mount_deg": 10,
+      "seed": 106,
+      "common_fresh_samples": 122,
+      "sample_ids_sha256": "ebd0fca9fc665ba316330a7477074d0fd4f1afef2910586a18f64d5be0c62c7b",
+      "fitted_rmse_deg": 25.960268469292668,
+      "oracle_rmse_deg": 1.6936925478264353,
+      "excess_rmse_deg": 24.266575921466234
+    },
+    {
+      "injected_offset_ms": 12.7,
+      "mount_deg": 20,
+      "seed": 101,
+      "common_fresh_samples": 101,
+      "sample_ids_sha256": "a9e4d19828413d44e383aa8a4ac388465efd8d72b7ce20a330b45c45476fdd9f",
+      "fitted_rmse_deg": 50.43026013671069,
+      "oracle_rmse_deg": 1.7925412042616553,
+      "excess_rmse_deg": 48.63771893244904
+    },
+    {
+      "injected_offset_ms": 12.7,
+      "mount_deg": 20,
+      "seed": 102,
+      "common_fresh_samples": 109,
+      "sample_ids_sha256": "bd049fd8126a1ffdb50f4931c3b2870b60e5d29c1b58ce954521ce45e52f392b",
+      "fitted_rmse_deg": 3.9831631512360146,
+      "oracle_rmse_deg": 1.701555183000221,
+      "excess_rmse_deg": 2.281607968235794
+    },
+    {
+      "injected_offset_ms": 12.7,
+      "mount_deg": 20,
+      "seed": 103,
+      "common_fresh_samples": 116,
+      "sample_ids_sha256": "8f925bc5a31561442355cbfcd504e36bbac2657cb2b9117d24e3aa89bea29edf",
+      "fitted_rmse_deg": 19.29790516913244,
+      "oracle_rmse_deg": 1.3617242219158885,
+      "excess_rmse_deg": 17.936180947216553
+    },
+    {
+      "injected_offset_ms": 12.7,
+      "mount_deg": 20,
+      "seed": 104,
+      "common_fresh_samples": 113,
+      "sample_ids_sha256": "bd30751a53a47282ee17e65bf4bb9039247fbf69384d2348ee4bc3a67a05a61b",
+      "fitted_rmse_deg": 71.19204515168875,
+      "oracle_rmse_deg": 1.6163397213506452,
+      "excess_rmse_deg": 69.5757054303381
+    },
+    {
+      "injected_offset_ms": 12.7,
+      "mount_deg": 20,
+      "seed": 105,
+      "common_fresh_samples": 115,
+      "sample_ids_sha256": "7227755187bd1b1af3dcd56b3cdf55e2f88a7560dfe0cf49c21289b59912fe0a",
+      "fitted_rmse_deg": 71.07286871226822,
+      "oracle_rmse_deg": 1.3297003515222048,
+      "excess_rmse_deg": 69.74316836074601
+    },
+    {
+      "injected_offset_ms": 12.7,
+      "mount_deg": 20,
+      "seed": 106,
+      "common_fresh_samples": 122,
+      "sample_ids_sha256": "ebd0fca9fc665ba316330a7477074d0fd4f1afef2910586a18f64d5be0c62c7b",
+      "fitted_rmse_deg": 26.3364344888246,
+      "oracle_rmse_deg": 1.693549790778818,
+      "excess_rmse_deg": 24.642884698045783
+    },
+    {
+      "injected_offset_ms": 81.1,
+      "mount_deg": 0,
+      "seed": 101,
+      "common_fresh_samples": 103,
+      "sample_ids_sha256": "abfed47111d56e0138dc2d29cd2e60c6feb42edb2996b828637aa7be27517a75",
+      "fitted_rmse_deg": 64.49127296134671,
+      "oracle_rmse_deg": 1.787242146820438,
+      "excess_rmse_deg": 62.70403081452627
+    },
+    {
+      "injected_offset_ms": 81.1,
+      "mount_deg": 0,
+      "seed": 102,
+      "common_fresh_samples": 109,
+      "sample_ids_sha256": "f7ba424b25775b3e6404de844ec885771f019ea8062f112f3253cc19639f60ce",
+      "fitted_rmse_deg": 4.383185031143802,
+      "oracle_rmse_deg": 1.7256602566868922,
+      "excess_rmse_deg": 2.65752477445691
+    },
+    {
+      "injected_offset_ms": 81.1,
+      "mount_deg": 0,
+      "seed": 103,
+      "common_fresh_samples": 114,
+      "sample_ids_sha256": "a4576689ab68b480a6469df498e3983effc88ae79f5e4cf776de366321d1e86c",
+      "fitted_rmse_deg": 54.278731306911865,
+      "oracle_rmse_deg": 1.3702915699853908,
+      "excess_rmse_deg": 52.908439736926475
+    },
+    {
+      "injected_offset_ms": 81.1,
+      "mount_deg": 0,
+      "seed": 104,
+      "common_fresh_samples": 114,
+      "sample_ids_sha256": "8e56eaa683405ae1466d6043f25ac4eccda84c0c048b2c062544ae14d39b3d6f",
+      "fitted_rmse_deg": 74.37204723363293,
+      "oracle_rmse_deg": 1.6083612351198446,
+      "excess_rmse_deg": 72.76368599851308
+    },
+    {
+      "injected_offset_ms": 81.1,
+      "mount_deg": 0,
+      "seed": 105,
+      "common_fresh_samples": 116,
+      "sample_ids_sha256": "a384164b77eb943538d5f6d0ab27be3a2bf5762da2d1a31b9c60677d070378be",
+      "fitted_rmse_deg": 67.39482747517523,
+      "oracle_rmse_deg": 1.3417121283899118,
+      "excess_rmse_deg": 66.05311534678532
+    },
+    {
+      "injected_offset_ms": 81.1,
+      "mount_deg": 0,
+      "seed": 106,
+      "common_fresh_samples": 122,
+      "sample_ids_sha256": "288e146e06981946fc88c76fc2081309cfa8510d5484d9c89c63803371bbce5f",
+      "fitted_rmse_deg": 22.141163727218892,
+      "oracle_rmse_deg": 1.7030576753012863,
+      "excess_rmse_deg": 20.438106051917607
+    },
+    {
+      "injected_offset_ms": 81.1,
+      "mount_deg": 10,
+      "seed": 101,
+      "common_fresh_samples": 103,
+      "sample_ids_sha256": "abfed47111d56e0138dc2d29cd2e60c6feb42edb2996b828637aa7be27517a75",
+      "fitted_rmse_deg": 60.785189550666836,
+      "oracle_rmse_deg": 1.7871843856697964,
+      "excess_rmse_deg": 58.99800516499704
+    },
+    {
+      "injected_offset_ms": 81.1,
+      "mount_deg": 10,
+      "seed": 102,
+      "common_fresh_samples": 109,
+      "sample_ids_sha256": "f7ba424b25775b3e6404de844ec885771f019ea8062f112f3253cc19639f60ce",
+      "fitted_rmse_deg": 5.5530401386310055,
+      "oracle_rmse_deg": 1.7263423776600468,
+      "excess_rmse_deg": 3.8266977609709585
+    },
+    {
+      "injected_offset_ms": 81.1,
+      "mount_deg": 10,
+      "seed": 103,
+      "common_fresh_samples": 114,
+      "sample_ids_sha256": "a4576689ab68b480a6469df498e3983effc88ae79f5e4cf776de366321d1e86c",
+      "fitted_rmse_deg": 51.23071336813915,
+      "oracle_rmse_deg": 1.3698630972719876,
+      "excess_rmse_deg": 49.86085027086716
+    },
+    {
+      "injected_offset_ms": 81.1,
+      "mount_deg": 10,
+      "seed": 104,
+      "common_fresh_samples": 114,
+      "sample_ids_sha256": "8e56eaa683405ae1466d6043f25ac4eccda84c0c048b2c062544ae14d39b3d6f",
+      "fitted_rmse_deg": 74.75576162109436,
+      "oracle_rmse_deg": 1.6098213582897474,
+      "excess_rmse_deg": 73.14594026280461
+    },
+    {
+      "injected_offset_ms": 81.1,
+      "mount_deg": 10,
+      "seed": 105,
+      "common_fresh_samples": 116,
+      "sample_ids_sha256": "a384164b77eb943538d5f6d0ab27be3a2bf5762da2d1a31b9c60677d070378be",
+      "fitted_rmse_deg": 68.95602241733933,
+      "oracle_rmse_deg": 1.3429656548579905,
+      "excess_rmse_deg": 67.61305676248134
+    },
+    {
+      "injected_offset_ms": 81.1,
+      "mount_deg": 10,
+      "seed": 106,
+      "common_fresh_samples": 122,
+      "sample_ids_sha256": "288e146e06981946fc88c76fc2081309cfa8510d5484d9c89c63803371bbce5f",
+      "fitted_rmse_deg": 22.574437774590876,
+      "oracle_rmse_deg": 1.7027282738913643,
+      "excess_rmse_deg": 20.871709500699513
+    },
+    {
+      "injected_offset_ms": 81.1,
+      "mount_deg": 20,
+      "seed": 101,
+      "common_fresh_samples": 103,
+      "sample_ids_sha256": "abfed47111d56e0138dc2d29cd2e60c6feb42edb2996b828637aa7be27517a75",
+      "fitted_rmse_deg": 55.70485651228399,
+      "oracle_rmse_deg": 1.787096964804199,
+      "excess_rmse_deg": 53.91775954747979
+    },
+    {
+      "injected_offset_ms": 81.1,
+      "mount_deg": 20,
+      "seed": 102,
+      "common_fresh_samples": 109,
+      "sample_ids_sha256": "f7ba424b25775b3e6404de844ec885771f019ea8062f112f3253cc19639f60ce",
+      "fitted_rmse_deg": 18.26033015860343,
+      "oracle_rmse_deg": 1.7272454231980192,
+      "excess_rmse_deg": 16.53308473540541
+    },
+    {
+      "injected_offset_ms": 81.1,
+      "mount_deg": 20,
+      "seed": 103,
+      "common_fresh_samples": 114,
+      "sample_ids_sha256": "a4576689ab68b480a6469df498e3983effc88ae79f5e4cf776de366321d1e86c",
+      "fitted_rmse_deg": 48.04566129033882,
+      "oracle_rmse_deg": 1.3698054161961462,
+      "excess_rmse_deg": 46.67585587414268
+    },
+    {
+      "injected_offset_ms": 81.1,
+      "mount_deg": 20,
+      "seed": 104,
+      "common_fresh_samples": 114,
+      "sample_ids_sha256": "8e56eaa683405ae1466d6043f25ac4eccda84c0c048b2c062544ae14d39b3d6f",
+      "fitted_rmse_deg": 74.85773884522871,
+      "oracle_rmse_deg": 1.6110432310683103,
+      "excess_rmse_deg": 73.2466956141604
+    },
+    {
+      "injected_offset_ms": 81.1,
+      "mount_deg": 20,
+      "seed": 105,
+      "common_fresh_samples": 116,
+      "sample_ids_sha256": "a384164b77eb943538d5f6d0ab27be3a2bf5762da2d1a31b9c60677d070378be",
+      "fitted_rmse_deg": 70.08087992898264,
+      "oracle_rmse_deg": 1.343927197414587,
+      "excess_rmse_deg": 68.73695273156805
+    },
+    {
+      "injected_offset_ms": 81.1,
+      "mount_deg": 20,
+      "seed": 106,
+      "common_fresh_samples": 122,
+      "sample_ids_sha256": "288e146e06981946fc88c76fc2081309cfa8510d5484d9c89c63803371bbce5f",
+      "fitted_rmse_deg": 22.284994804756494,
+      "oracle_rmse_deg": 1.7027616756934996,
+      "excess_rmse_deg": 20.582233129062995
+    }
+  ]
+}
