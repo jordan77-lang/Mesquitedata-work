@@ -2,6 +2,17 @@
 
 Newest entries first. Each entry: what was done, what was learned, what's next.
 
+## 2026-12-08 · Cue sheet page 2
+
+- Added a second page to the [cue sheet](analysis/rigid-plate/LAB_CUE_SHEET.pdf) for B01–B03,
+  C01/C02, S01 and H01–H04. The sheet is now built by
+  [make_cue_sheet.py](analysis/rigid-plate/make_cue_sheet.py), which needs ReportLab. Page 1 was
+  rebuilt with the same content and layout.
+- The checklist gives only cue windows for C, S and H takes. On page 2, each cue's first tilt starts at
+  the window start and the next tilt follows 1 s later, as in the cue recipe. Confirm during rehearsal.
+- Updated the same content on the GitHub Pages site (`index.html`), the claude.ai artifact and
+  Appendix A of the Word file (now 23 pages).
+
 ## 2026-12-08 · Workspace under git and pushed to GitHub
 
 - Put the workspace root under git and pushed it to

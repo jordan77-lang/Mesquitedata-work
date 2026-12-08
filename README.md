@@ -23,7 +23,7 @@ code and archived run records, and the lab materials for the next capture sessio
 
 - [Lab checklist](analysis/rigid-plate/LAB_CHECKLIST.md) and [pilot protocol](analysis/rigid-plate/PILOT_PROTOCOL.md)
 - [Plate build](analysis/rigid-plate/PLATE_BUILD.md) and [OptiTrack setup](analysis/rigid-plate/OPTITRACK_SETUP.md)
-- [Cue sheet](analysis/rigid-plate/LAB_CUE_SHEET.pdf) and [jig plans](analysis/rigid-plate/MESQUITE_JIG_PLANS.pdf)
+- [Cue sheet, two pages](analysis/rigid-plate/LAB_CUE_SHEET.pdf) (built by [make_cue_sheet.py](analysis/rigid-plate/make_cue_sheet.py)) and [jig plans](analysis/rigid-plate/MESQUITE_JIG_PLANS.pdf)
 - [Combined protocol as a Word file](analysis/rigid-plate/RIGID_PLATE_PILOT_PROTOCOL.docx)
 
 ## Not in this repository

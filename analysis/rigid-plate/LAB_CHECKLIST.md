@@ -6,7 +6,8 @@
 Use the [plate build and acceptance checks](PLATE_BUILD.md) to prepare the fixture. Use the
 [OptiTrack setup and export steps](OPTITRACK_SETUP.md) at the Motive computer. The
 [pilot protocol](PILOT_PROTOCOL.md) gives the study rationale and fit rules.
-Print the [one-page operator cue sheet](LAB_CUE_SHEET.pdf) for T00 and E01–E03.
+Print the [two-page operator cue sheet](LAB_CUE_SHEET.pdf): page 1 covers T00 and E01–E03, and
+page 2 covers B01–B03, C01/C02, S01 and H01–H04. Rebuild it with `make_cue_sheet.py` after any timing change.
 
 ## 1. Prepare the rig and the recording session
 

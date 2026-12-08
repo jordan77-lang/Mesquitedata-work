@@ -154,7 +154,7 @@ footer{font-size:14px;color:var(--mute)}
 <div class="gax" id="gax"></div>
 <div class="key"><span><i style="background:var(--blue)"></i>required capture</span><span><i style="background:repeating-linear-gradient(135deg,var(--mute) 0 3px,transparent 3px 7px)"></i>retakes or optional hinge work</span><span><i style="background:var(--ink)"></i>file checks</span></div>
 <nav><a href="#overview">Why this test</a><a href="#basis">Simulation basis</a><a href="#people">People and equipment</a><a href="#plate">Plate and jig</a><a href="#optitrack">OptiTrack setup</a><a href="#sync">Sync cues</a><a href="#plan">Priorities</a><a href="#takes">Take scripts</a><a href="#scoring">Scoring</a><a href="#files">Files</a><a href="#closeout">Closeout</a><a href="#after">After the pilot</a></nav>
-<p class="small" style="margin-top:12px"><b>Print for the bench:</b> the <a href="#cue-sheet">cue sheet</a> and <a href="#jig-plans">jig plans</a> have their own tabs, with PDFs to print: <a href="analysis/rigid-plate/LAB_CUE_SHEET.pdf">cue sheet (1 page)</a> · <a href="analysis/rigid-plate/MESQUITE_JIG_PLANS.pdf">jig plans (3 sheets)</a></p>
+<p class="small" style="margin-top:12px"><b>Print for the bench:</b> the <a href="#cue-sheet">cue sheet</a> and <a href="#jig-plans">jig plans</a> have their own tabs, with PDFs to print: <a href="analysis/rigid-plate/LAB_CUE_SHEET.pdf">cue sheet (2 pages)</a> · <a href="analysis/rigid-plate/MESQUITE_JIG_PLANS.pdf">jig plans (3 sheets)</a></p>
 </div>
 </header>
 
@@ -416,7 +416,7 @@ footer{font-size:14px;color:var(--mute)}
 
 <section class="band" id="takes"><div class="wrap">
 <h2>Take scripts, in recording order</h2>
-<p>The cue caller reads from the one-page cue sheet (<a href="#cue-sheet">Cue sheet tab</a>, <a href="analysis/rigid-plate/LAB_CUE_SHEET.pdf">PDF</a>), which has the <code>T00</code> and <code>E01</code>–<code>E03</code> scripts with blanks for take ID and caller. Print one per take. The scripts below match it and add the boot, calibration, static and hinge takes.</p>
+<p>The cue caller reads from the one-page cue sheet (<a href="#cue-sheet">Cue sheet tab</a>, <a href="analysis/rigid-plate/LAB_CUE_SHEET.pdf">PDF</a>), with blanks for take ID and caller. Page 1 has <code>T00</code> and <code>E01</code>–<code>E03</code>. Page 2 has the boot, calibration, static and hinge takes. Print one per take. The scripts below match it.</p>
 <div class="panel">
 <b>For every take</b>
 <ol class="small" style="margin-top:6px;margin-bottom:0">
@@ -580,7 +580,7 @@ footer{font-size:14px;color:var(--mute)}
 <div class="band"><div class="wrap">
 <div class="sheet">
 <h2>Mesquite rigid-plate cue sheet</h2>
-<p class="sheetno">Take ID <span class="blank"></span> · Caller <span class="blank"></span> · <a href="analysis/rigid-plate/LAB_CUE_SHEET.pdf">Print the PDF</a>, one copy per take</p>
+<p class="sheetno">Take ID <span class="blank"></span> · Caller <span class="blank"></span> · <a href="analysis/rigid-plate/LAB_CUE_SHEET.pdf">Print the PDF</a>, two pages, one copy per take</p>
 <div class="scroll"><table>
 <tbody>
 <tr><td style="width:9em"><b>Before zero</b></td><td>Enter the same take ID. Confirm Motive and Mesquite are writing. Call zero.</td></tr>
@@ -620,6 +620,59 @@ footer{font-size:14px;color:var(--mute)}
 <tr><td class="nw">106–110</td><td>Hold. Then stop</td><td>Hold level. At 110 s, stop and save both.</td></tr>
 </tbody></table></div>
 <p class="small"><b>Preflight before scored takes.</b> Reopen <code>T00</code>. Check moving <code>PLATE</code> and markers, three pods, and A in both logs.<br><b>Sync landmarks.</b> Log the first tilt peaks in <code>events.csv</code>. Match A and C for alignment and check B.</p>
+</div>
+<div class="sheet">
+<h2>Cue sheet, page 2: boots, calibration, static, hinge</h2>
+<p class="sheetno">Take ID <span class="blank"></span> · Caller <span class="blank"></span></p>
+<div class="scroll"><table>
+<tbody>
+<tr><td style="width:9em"><b>Order</b></td><td><code>B01</code>–<code>B03</code>, then <code>C01</code>/<code>C02</code> on the final boot, <code>E01</code>–<code>E03</code> (page 1), <code>S01</code>. Hinge last.</td></tr>
+<tr><td><b>Every tilt</b></td><td>As on page 1. The first tilt starts at the start of the cue window, the next 1 s later.</td></tr>
+</tbody></table></div>
+<h3><code>B01</code>–<code>B03</code> · cold boots (length varies)</h3>
+<div class="scroll"><table class="cs">
+<thead><tr><th>Timer (s)</th><th>Call out</th><th>Plate motion</th></tr></thead>
+<tbody>
+<tr><td class="nw">0–5</td><td>Pods off. Wait</td><td>Plate seated at home. All pods off. Recording already running.</td></tr>
+<tr><td class="nw">5</td><td>Power P1</td><td>Switch on P1. Log the power-on time and its first valid packet.</td></tr>
+<tr><td class="nw">next</td><td>Power P2, then P3</td><td>In order. Log each power-on time and first valid packet.</td></tr>
+<tr><td class="nw">+20</td><td>Hold. Then stop</td><td>Hold still 20 s after the last pod reports. Stop and save both.</td></tr>
+<tr><td class="nw">60 s rule</td><td>Pod silent? Stop</td><td>No valid sample 60 s after power-on: stop, save, note the pod.</td></tr>
+</tbody></table></div>
+<h3><code>C01</code>, <code>C02</code> · calibration (55 s)</h3>
+<div class="scroll"><table class="cs">
+<thead><tr><th>Timer (s)</th><th>Call out</th><th>Plate motion</th></tr></thead>
+<tbody>
+<tr><td class="nw">0–3</td><td>Hold home</td><td>Hold the plate level.</td></tr>
+<tr class="cuerow"><td class="nw">3–6</td><td>A. One tilt</td><td>Start 3.0 s, peak 3.3 s, level by 3.6 s. Hold to 6 s.</td></tr>
+<tr><td class="nw">6–30</td><td>X reversals</td><td>About X, 8 pairs from 6 s: 2 s slow, then 1 s brisk out-and-back. Jig: chosen 30° or 45° stop. By hand: alternate sides, ±30°.</td></tr>
+<tr class="cuerow"><td class="nw">30–34</td><td>B. Two tilts</td><td>Start 30.0 and 31.0 s. Level by 31.6 s. Hold to 34 s.</td></tr>
+<tr><td class="nw">34–48</td><td>Mixed X, Y, Z</td><td>Turn about X, Y and Z and return home. Keep markers visible.</td></tr>
+<tr class="cuerow"><td class="nw">48–52</td><td>C. Three tilts</td><td>Start 48.0, 49.0, 50.0 s. Level by 50.6 s. Hold to 52 s.</td></tr>
+<tr><td class="nw">52–55</td><td>Hold. Then stop</td><td>Hold home. At 55 s, stop and save both.</td></tr>
+</tbody></table></div>
+<h3><code>S01</code> · static drift (620 s)</h3>
+<div class="scroll"><table class="cs">
+<thead><tr><th>Timer (s)</th><th>Call out</th><th>Plate motion</th></tr></thead>
+<tbody>
+<tr><td class="nw">0–5</td><td>Hold home</td><td>Hold the plate level.</td></tr>
+<tr class="cuerow"><td class="nw">5–10</td><td>A. One tilt</td><td>Start 5.0 s, level by 5.6 s. Settle to 10 s.</td></tr>
+<tr><td class="nw">10–610</td><td>Hands off</td><td>No one touches the plate or bench. Log any disturbance and its time.</td></tr>
+<tr class="cuerow"><td class="nw">610–615</td><td>C. Three tilts</td><td>Start 610.0, 611.0, 612.0 s. Level by 612.6 s. Hold to 615 s.</td></tr>
+<tr><td class="nw">615–620</td><td>Hold. Then stop</td><td>Hold level. At 620 s, stop and save both.</td></tr>
+</tbody></table></div>
+<h3><code>H01</code>–<code>H04</code> · hinge (44 s, optional)</h3>
+<div class="scroll"><table class="cs">
+<thead><tr><th>Timer (s)</th><th>Call out</th><th>Plate motion</th></tr></thead>
+<tbody>
+<tr><td class="nw">0–2</td><td>Hold home</td><td>Hold still. H01/H02: base fixed, move the hinge. H03/H04: hinge locked, move the assembly.</td></tr>
+<tr class="cuerow"><td class="nw">2–5</td><td>A. One tilt</td><td>Start 2.0 s. Tilt only the part this condition allows to move.</td></tr>
+<tr><td class="nw">5–20</td><td>Slow motion</td><td>Move slowly through the range.</td></tr>
+<tr class="cuerow"><td class="nw">20–24</td><td>B. Two tilts</td><td>Start 20.0 and 21.0 s. Level by 21.6 s.</td></tr>
+<tr><td class="nw">24–36</td><td>Brisk motion</td><td>Move briskly through the range.</td></tr>
+<tr class="cuerow"><td class="nw">36–40</td><td>C. Three tilts</td><td>Start 36.0, 37.0, 38.0 s. Level by 38.6 s.</td></tr>
+<tr><td class="nw">40–44</td><td>Settle. Then stop</td><td>Hold still. At 44 s, stop and save both.</td></tr>
+</tbody></table></div>
 </div>
 </div></div>
 </main>
