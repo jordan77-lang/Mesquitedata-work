@@ -99,10 +99,13 @@ participant studies are deferred (see "Later" below).
 ## Prerequisites
 
 - [ ] Raw gyro and accelerometer logging for the Allan-variance and VQF work
-- [ ] Sync input on the dongle/hub, or a defined sync-event protocol
+- [x] Sync input on the dongle/hub, or a defined sync-event protocol: plate-tilt cues A/B/C
+      ([cue recipe](analysis/rigid-plate/LAB_CHECKLIST.md#plate-tilt-sync-cue-recipe))
 - [ ] Tagged firmware/web builds. Record which build produced each session.
 - [ ] Rigid plate with pods + optical marker cluster, and a defined OptiTrack rigid body
-- [ ] Python environment for local checks and Sol CPU arrays with a pinned commit and unique output paths
+      (designed in the [jig plans](analysis/rigid-plate/MESQUITE_JIG_PLANS.pdf); build pending)
+- [x] Python environment for local checks and Sol CPU arrays with a pinned commit and unique output paths
+      (this repo; Sol jobs pass `MESQUITE_PYTHON` and write exclusive-create outputs)
 - [ ] Before taking any rig down: open one export and confirm the poses move and the sync events are visible
 
 ## Division of work

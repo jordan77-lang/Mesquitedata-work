@@ -1,7 +1,7 @@
 # Mesquite vs. OptiTrack: Benchmarking References and Data Notes
 
 Compiled 2026-12-08. This file is meant to sit alongside Danyal's
-[MESQUITE_LITERATURE_REVIEW.md](../Related%20repos/Danyal/mesquite-mocap/litreture_review/MESQUITE_LITERATURE_REVIEW.md).
+[MESQUITE_LITERATURE_REVIEW.md](https://github.com/Danyal-0-1/mesquite-mocap/blob/7781508/litreture_review/MESQUITE_LITERATURE_REVIEW.md).
 That review already covers IMU fusion, heading observability, learned sparse-IMU pose, time sync,
 Bland–Altman, and geodesic rotation metrics. It is **not repeated here**. This file covers the
 benchmarking side that the review leaves out:
@@ -196,7 +196,9 @@ fresh OptiTrack evaluation. [ASU Slurm job scheduling](https://docs.rc.asu.edu/s
 The first standalone smoke test completed on Sol as job **3416522**. Its inputs, exported results,
 and accounting are in the [run record](../analysis/rigid-plate/runs/3416522/README.md). The
 [pre-pilot sweep, job 3416649](../analysis/rigid-plate/runs/3416649/README.md), applies the same
-provenance conventions to all 1,458 trials.
+provenance conventions to all 1,458 trials. The unknown-heading v2 sweep
+([job 3417548](../analysis/rigid-plate/runs/3417548/README.md), 4,536 trials) and the v3 oracle sweep
+([job 3417879](../analysis/rigid-plate/runs/3417879/README.md)) follow the same conventions.
 
 - The first array crosses timing error, mounting error, and motion type with matched seeds. Run the broad
   sweep first, then repeat it using ranges measured in the pilot. Keep the parameter values and their
@@ -205,11 +207,14 @@ provenance conventions to all 1,458 trials.
   simulation runner uses commit, config hash, and seed in its output path. It stores the motion separately
   in the metadata, so jobs with different motions can target the same default session directory. Set an
   explicit, unique output path for every array task.
-  [Simulation runner](../Related%20repos/Danyal/ml_mesquite/mesqsim/pipeline.py#L49)
+  [Simulation runner](https://github.com/Danyal-0-1/ml_mesquite/blob/0984c0b/mesqsim/pipeline.py#L49)
 
 ---
 
 ## 8. Repositories kept in this workspace
+
+These clones are local only and git-ignored. The [README](../README.md#not-in-this-repository) lists each
+repository's URL and the commit cloned.
 
 | Repo | Why |
 |---|---|

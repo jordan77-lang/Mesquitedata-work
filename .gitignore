@@ -13,5 +13,9 @@ Related repos/
 __pycache__/
 *.pyc
 
+# Word export build products (regenerate with analysis/rigid-plate/export/)
+node_modules/
+analysis/rigid-plate/export/figs/
+
 # Office lock files
 ~$*

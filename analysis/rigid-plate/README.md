@@ -1,6 +1,10 @@
 # Mesquite rigid-plate prototype
 
-This standalone experiment tests whether timing and a fixed mounting rotation can be recovered from
+This folder holds the rigid-plate fixture simulation (v1 prototype, v2 and v3 sweeps), the archived
+Sol run records, and the lab materials for the physical pilot. The sections below describe the v1
+prototype first. See [Project status](#project-status) and [Lab materials](#lab-materials) for the rest.
+
+The v1 standalone experiment tests whether timing and a fixed mounting rotation can be recovered from
 paired orientations. It uses a 120 Hz synthetic optical reference and a 32 Hz synthetic pod. Both
 streams start in a common world frame. The model injects a constant clock offset and mounting
 rotation. It fits them on an early window and measures pose error on a disjoint later window.
@@ -12,8 +16,9 @@ uses a 5 ms grid and a 0.01° margin above the best calibration RMSE. This is an
 than a confidence interval.
 
 The prototype assumes a common world frame, ideal sample times apart from the injected offset, and
-optionally small independent orientation perturbations. Clock rate error, packet loss, a simulated
-hinge, and the calibration of lab-specific error ranges are follow-up work.
+optionally small independent orientation perturbations. [Sweep v2](SWEEP_V2.md) adds unknown boot
+heading, clock rate error, sample age, packet loss and holds, and drift. A simulated hinge and
+lab-measured error ranges are still follow-up work.
 
 ## Run locally
 
@@ -61,3 +66,30 @@ Slurm logs are named `mesquite-<job>_<task>.out`. JSON reports are written to
 The prototype is standalone while branching is discussed with Danyal. For the verified Sol run, the
 default Python was too old and the submission passed an existing Python 3.12.15 executable via
 `--export=ALL,MESQUITE_PYTHON=<path>`. The exact archive and task outputs are linked in the run record.
+
+## Lab materials
+
+For the physical pilot, read in this order:
+
+1. [Pilot protocol](PILOT_PROTOCOL.md): purpose, sync method, run sheet and analysis plan
+2. [Plate build](PLATE_BUILD.md) and [jig plans](MESQUITE_JIG_PLANS.pdf): fixture, layout and approval checks
+3. [OptiTrack setup](OPTITRACK_SETUP.md): Motive calibration, the `PLATE` asset and export settings
+4. [Lab checklist](LAB_CHECKLIST.md): take order, priorities, scripts, files and closeout
+5. [Cue sheet](LAB_CUE_SHEET.pdf): two pages the caller reads aloud, one copy per take
+
+The same material is combined in one document:
+
+- **Web page:** https://jordan77-lang.github.io/Mesquitedata-work/ ([source](../../index.html)), with
+  Protocol, Cue sheet and Jig plans tabs. A copy is also published as a claude.ai artifact.
+- **Word file:** [RIGID_PLATE_PILOT_PROTOCOL.docx](RIGID_PLATE_PILOT_PROTOCOL.docx). It imports into
+  Google Docs through Drive.
+
+The Markdown files above are the source of truth. After changing timings or steps, regenerate:
+
+```sh
+python make_cue_sheet.py                 # LAB_CUE_SHEET.pdf (needs reportlab)
+cd export && npm install                 # Word export (needs Node, pymupdf, ImageMagick)
+python figs.py && node build_docx.js     # writes ../RIGID_PLATE_PILOT_PROTOCOL.docx
+```
+
+Open the rebuilt .docx in Word, update the table of contents and save. Edit `index.html` by hand to match.

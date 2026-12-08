@@ -48,15 +48,21 @@ From `Related repos/Danyal/mesquite-mocap/ML_PROJECT_PROPOSAL.md`:
 ## Workspace layout
 
 ```
-Capture Data/            Raw paired captures. READ-ONLY. Never modify or overwrite.
+README.md, AGENTS.md, SCOPE.md, WORKLOG.md, PAPER_OUTLINE.md   Project docs (in git)
+index.html               Rigid-plate pilot protocol web page (GitHub Pages)
+analysis/rigid-plate/    Simulation and sweeps (v1-v3), Sol run records in runs/, lab materials,
+                         cue sheet generator, Word export (export/). See its README.
+References/              Literature + data-format notes + take-pairing table
+Capture Data/            Raw paired captures. READ-ONLY. Never modify or overwrite. (local only)
   Nov_13_2026/           5 OptiTrack CSV+.tak, 5 Mesquite BVH
   Nov_20_2026/           4 OptiTrack CSV (no .tak), 6 Mesquite BVH, 4 box-calibration JSON
-analysis/rigid-plate/     Standalone simulation and sweep, lab protocol, and verified Sol run records
-References/              Literature + data-format notes + take-pairing table
-Mesquite repo/mesquite.cc        Upstream web app
-Pi dongle/pi-ws-server-to-serial Upstream dongle code
-Related repos/           Supporting repos (see the references file, §8). Danyal's work is in Danyal/
+Mesquite repo/mesquite.cc        Upstream web app (local clone)
+Pi dongle/pi-ws-server-to-serial Upstream dongle code (local clone)
+Related repos/           Supporting repos (see the references file, §8). Danyal's work is in Danyal/ (local clones)
 ```
+
+The lab Markdown files are the source of truth for the pilot. The cue sheet PDF, the Word export and
+`index.html` are derived from them; regenerate or edit them together (see `analysis/rigid-plate/README.md`).
 
 Note: the workspace root is a git repo (https://github.com/jordan77-lang/Mesquitedata-work, public).
 `Capture Data/`, the cloned repos and `.claude/` are git-ignored; each clone keeps its own history,

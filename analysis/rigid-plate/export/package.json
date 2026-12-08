@@ -1,0 +1,8 @@
+{
+  "name": "rigid-plate-protocol-export",
+  "private": true,
+  "description": "Builds RIGID_PLATE_PILOT_PROTOCOL.docx",
+  "dependencies": {
+    "docx": "9.5.1"
+  }
+}

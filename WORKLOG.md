@@ -2,6 +2,18 @@
 
 Newest entries first. Each entry: what was done, what was learned, what's next.
 
+## 2026-12-08 · Repo cleanup
+
+- Moved the Word-export build into the repo
+  ([analysis/rigid-plate/export/](analysis/rigid-plate/export/)), so the .docx can be rebuilt
+  without the original session's scratch files. A test rebuild from the repo paths succeeded.
+- The [rigid-plate README](analysis/rigid-plate/README.md) now lists the lab materials in
+  reading order, links the web page and Word file, and gives the regeneration commands. AGENTS.md
+  shows the git layout and states that the lab Markdown files are the source of truth.
+- Fixed two reference links that pointed into git-ignored clones. They now point to Danyal's public
+  repos at the pinned commits. Added the v2 and v3 Sol runs to the references Sol section, and
+  ticked the two SCOPE prerequisites that are met (sync-event protocol and pinned environment).
+
 ## 2026-12-08 · Cue sheet page 2
 
 - Added a second page to the [cue sheet](analysis/rigid-plate/LAB_CUE_SHEET.pdf) for B01–B03,
@@ -282,4 +294,4 @@ Newest entries first. Each entry: what was done, what was learned, what's next.
 - [ ] Compute the first numbers (geodesic error per segment) after (a) global and (b) per-segment alignment.
 - [ ] Next capture session: rigid marker clusters on several pods; a sync event (clap/tap) at the start
       and end of each take; a static hold for Allan-variance noise characterization.
-- [ ] Decide whether to put the workspace root under git (it is not a repo yet).
+- [x] Decide whether to put the workspace root under git. Done 2026-12-08 (see the entry above).
